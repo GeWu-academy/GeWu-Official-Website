@@ -1,19 +1,14 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { ScholarSeal } from '@/components/scholar-seal'
+import { Plus, Minus } from 'lucide-react'
+import { SectionHeader } from '@/components/ui/section-header'
 import { useI18n } from '@/i18n'
-import { useScrollReveal } from '@/animation'
 
+/**
+ * 纯净无框线条 FAQ 手风琴（零圆角、零背景盒子、仅 1px 水平基准线）
+ */
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const { t } = useI18n()
-
-  const sectionRef = useScrollReveal<HTMLElement>({
-    selector: '.scholar-card',
-    stagger: 0.1,
-    y: 24,
-    start: 'top 85%',
-  })
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx)
@@ -21,50 +16,52 @@ export function FAQSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="faq"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8"
+      className="relative py-24 sm:py-32 bg-[var(--bg)]"
     >
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <ScholarSeal text={t.faq.sealText} subtext={t.faq.sealSubtext} size="sm" variant="cinnabar" />
-            <span className="font-serif text-xs tracking-widest text-[var(--text-muted)] uppercase">
-              {t.faq.subtitle}
-            </span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[var(--text-heading)] tracking-tight mb-3">
-            {t.faq.title}
-          </h2>
-          <p className="font-serif text-sm text-[var(--text-muted)]">
-            {t.faq.desc}
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHeader
+          indexLabel="§ 06"
+          sealText={t.faq.sealText}
+          sealSubtext={t.faq.sealSubtext}
+          subtitle={t.faq.subtitle}
+          title={t.faq.title}
+          description={t.faq.desc}
+        />
 
-        <div className="space-y-3.5">
+        <div className="max-w-4xl border-t border-[var(--line-strong)] divide-y divide-[var(--line)] border-b border-b-[var(--line)]">
           {t.faq.items.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
-              <div
-                key={idx}
-                className="scholar-card rounded-2xl overflow-hidden transition-all"
-              >
+              <div key={idx} className="group">
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
+                  className="w-full py-6 sm:py-7 text-left flex items-center justify-between gap-6 cursor-pointer transition-colors"
                 >
-                  <span className="font-serif font-bold text-[var(--text-heading)] text-sm sm:text-base">
-                    {item.question}
+                  <div className="flex items-baseline gap-5 sm:gap-8">
+                    <span
+                      className={`font-mono text-[11px] tracking-[0.18em] shrink-0 transition-colors ${
+                        isOpen ? 'text-[var(--accent-seal)]' : 'text-[var(--ink-faint)]'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span className="font-serif font-semibold text-[var(--ink)] text-base sm:text-lg tracking-tight group-hover:text-[var(--accent-seal)] transition-colors">
+                      {item.question}
+                    </span>
+                  </div>
+
+                  <span className="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors">
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-[var(--accent-seal)]" />
+                    ) : (
+                      <Plus className="w-4 h-4" />
+                    )}
                   </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-[var(--text-heading)]' : ''
-                    }`}
-                  />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-[var(--text-body)] leading-relaxed border-t border-[var(--border)] pt-4 font-sans animate-in fade-in duration-200">
+                  <div className="pb-7 pl-9 sm:pl-14 pr-6 sm:pr-12 text-sm text-[var(--ink-body)] leading-relaxed font-sans max-w-3xl animate-in fade-in duration-200">
                     {item.answer}
                   </div>
                 )}

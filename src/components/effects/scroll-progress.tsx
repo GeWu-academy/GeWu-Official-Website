@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+/**
+ * 顶部 1px 阅读进度基准线（无发光、无渐变噪点）
+ */
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0)
 
@@ -33,10 +36,10 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent"
+      className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-px bg-transparent"
     >
       <div
-        className="h-full origin-left bg-gradient-to-r from-[var(--accent-seal)] via-[var(--accent-amber)] to-[var(--accent-jade)] transition-transform duration-75 ease-out shadow-[0_0_10px_var(--accent-seal-glow)]"
+        className="h-full origin-left bg-[var(--accent-seal)] transition-transform duration-75 ease-out"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

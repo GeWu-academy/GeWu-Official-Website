@@ -8,6 +8,9 @@ interface ScholarSealProps {
   className?: string
 }
 
+/**
+ * 极简平涂金石印章（0px 锐利直角 · 无阴影无渐变）
+ */
 export function ScholarSeal({
   text = '格物',
   subtext = '致知',
@@ -16,34 +19,29 @@ export function ScholarSeal({
   className = '',
 }: ScholarSealProps) {
   const sizeClasses = {
-    sm: 'w-7 h-7 text-[10px]',
-    md: 'w-9 h-9 text-xs',
-    lg: 'w-12 h-12 text-sm',
+    sm: 'w-6 h-6 text-[9px]',
+    md: 'w-8 h-8 text-[11px]',
+    lg: 'w-11 h-11 text-xs',
   }
 
   const variantClasses = {
-    cinnabar:
-      'bg-gradient-to-br from-[#D63B2F] via-[#C12E22] to-[#981F16] text-[#FFF9F2] border border-[#E5584B]/50 shadow-[0_3px_12px_rgba(193,46,34,0.34),inset_0_1px_0_rgba(255,255,255,0.22)]',
-    ink:
-      'bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border-strong)] shadow-[0_3px_10px_rgba(0,0,0,0.18)]',
-    outline:
-      'bg-[var(--accent-seal-soft)] text-[var(--accent-seal)] border-[1.5px] border-[var(--accent-seal)]/75 shadow-[0_1px_8px_rgba(193,46,34,0.12)]',
+    cinnabar: 'bg-[var(--accent-seal)] text-white',
+    ink: 'bg-[var(--ink)] text-[var(--bg)]',
+    outline: 'bg-transparent text-[var(--accent-seal)] border border-[var(--accent-seal)]',
   }
 
   return (
     <div
       className={cn(
-        'inline-flex flex-col items-center justify-center font-serif select-none tracking-tighter leading-none rounded-[4px] p-0.5 relative group transition-all duration-300 hover:scale-105 hover:-rotate-2',
+        'inline-flex flex-col items-center justify-center font-serif select-none leading-none rounded-none relative shrink-0',
         sizeClasses[size],
         variantClasses[variant],
         className
       )}
       title={`${text}${subtext}`}
     >
-      {/* 仿古印泥内框细纹 */}
-      <span className="absolute inset-[2px] border border-current/35 rounded-[2px] pointer-events-none" />
       <span className="font-bold tracking-tight">{text}</span>
-      {subtext && <span className="font-bold mt-[-1px] tracking-tight">{subtext}</span>}
+      {subtext && <span className="font-bold mt-px tracking-tight">{subtext}</span>}
     </div>
   )
 }

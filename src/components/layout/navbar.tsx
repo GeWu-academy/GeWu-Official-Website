@@ -1,6 +1,5 @@
 import { useRef, useEffect } from 'react'
-import { Menu, X, ArrowUpRight, MessageCircle, Feather } from 'lucide-react'
-import { GithubIcon } from '@/components/icons/github-icon'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { ThemeSwitcher } from '@/components/layout/theme-switcher'
 import { LanguageSwitcher } from '@/components/layout/language-switcher'
@@ -14,6 +13,9 @@ interface NavbarProps {
   onOpenMaintainer?: () => void
 }
 
+/**
+ * 全宽贴顶单线画廊导航栏（无浮动胶囊、无阴影、无冗余图标）
+ */
 export function Navbar({ onOpenMaintainer }: NavbarProps) {
   const { t } = useI18n()
   const navRef = useRef<HTMLElement>(null)
@@ -27,8 +29,8 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         navRef.current,
-        { y: -16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
+        { y: -12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }
       )
     })
     return () => ctx.revert()
@@ -54,105 +56,89 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
     <>
       <header
         ref={navRef}
-        className="fixed top-0 left-0 right-0 z-40 py-2.5 sm:py-3"
+        className="fixed top-0 left-0 right-0 z-40 bg-[var(--nav-bg)] backdrop-blur-sm border-b border-[var(--line)]"
       >
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
-          <nav className="mx-auto flex items-center justify-between rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 bg-[var(--nav-bg)] border border-[var(--border-strong)]/70 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all">
-            {/* Logo 区域 */}
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <nav className="flex items-center justify-between h-14 sm:h-16">
+            {/* 左侧：品牌字标 + 极简平涂印章 */}
             <a
               href="#"
-              className="flex items-center gap-2 group select-none cursor-pointer"
+              className="flex items-center gap-2.5 group select-none cursor-pointer"
               onClick={(e) => {
                 e.preventDefault()
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
             >
-              <div className="relative h-7 w-7 sm:h-7.5 sm:w-7.5 rounded-lg overflow-hidden p-0.5 border border-[var(--border)] bg-[var(--card-elevated)] shadow-xs group-hover:border-amber-500/70 transition-colors">
-                <img
-                  src={logoImg}
-                  alt={`${t.nav.title} Logo`}
-                  width={30}
-                  height={30}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <span className="font-serif font-bold text-sm text-[var(--text-heading)] tracking-wide group-hover:text-[var(--accent-seal)] transition-colors">
-                  {t.nav.title}
-                </span>
-                <ScholarSeal
-                  text={t.nav.sealText}
-                  subtext={t.nav.sealSubtext}
-                  size="sm"
-                  variant="cinnabar"
-                  className="hidden md:inline-flex scale-85 origin-left"
-                />
-              </div>
+              <img
+                src={logoImg}
+                alt={`${t.nav.title} Logo`}
+                width={24}
+                height={24}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-5 w-5 sm:h-6 sm:w-6 object-contain opacity-90"
+              />
+              <span className="font-serif font-bold text-sm sm:text-[15px] text-[var(--ink)] tracking-[0.06em]">
+                {t.nav.title}
+              </span>
+              <ScholarSeal
+                text={t.nav.sealText}
+                subtext={t.nav.sealSubtext}
+                size="sm"
+                variant="cinnabar"
+                className="hidden sm:inline-flex"
+              />
             </a>
 
-            {/* 桌面端导航链接 */}
-            <div className="hidden lg:flex items-center gap-1">
+            {/* 中间：纯粹文字导航（悬停底部细线扫入） */}
+            <div className="hidden lg:flex items-center gap-7">
               {t.nav.links.map((link) => (
                 <button
                   key={link.href}
                   onClick={() => handleLinkClick(link.href)}
-                  className="px-2.5 py-1 text-xs font-serif text-[var(--text-body)] hover:text-[var(--text-heading)] rounded-md hover:bg-[var(--theme-hover-bg)] transition-all cursor-pointer whitespace-nowrap"
+                  className="hairline-link text-xs font-serif text-[var(--ink-body)] hover:text-[var(--ink)] tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 lg:gap-2">
-              {/* 主题切换器（素白、暖杏、玄夜 图标微型分段，仅 ~76px） */}
+            {/* 右侧：平直分割控制 + 直角黑底主按钮 */}
+            <div className="hidden sm:flex items-center gap-4">
               <ThemeSwitcher variant="compact" />
-
-              {/* 语言切换器（中 / EN 紧凑双段药丸，仅 ~52px） */}
+              <span className="h-3 w-px bg-[var(--line)]" aria-hidden="true" />
               <LanguageSwitcher variant="pill" />
-
+              <span className="h-3 w-px bg-[var(--line)]" aria-hidden="true" />
               <a
                 href="https://github.com/gewu-academy"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 px-2.5 py-1 text-xs font-serif text-[var(--text-body)] hover:text-[var(--text-heading)] rounded-lg bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] border border-[var(--border)] transition-all"
+                className="hairline-link text-xs font-mono text-[var(--ink-body)] hover:text-[var(--ink)] tracking-wider"
                 title={t.nav.githubOrg}
               >
-                <GithubIcon className="w-3 h-3 text-[var(--text-body)]" />
                 <span>{t.nav.github}</span>
-                <ArrowUpRight className="w-2.5 h-2.5 text-[var(--text-muted)]" />
+                <ArrowUpRight className="w-3 h-3" />
               </a>
-
               <button
                 onClick={handleOpenMaintainer}
                 onMouseEnter={preloadMaintainerAssets}
                 onTouchStart={preloadMaintainerAssets}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-medium text-white bg-[var(--accent-seal)] hover:brightness-110 rounded-xl shadow-[0_4px_14px_-4px_var(--accent-seal-glow)] transition-all cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 text-xs font-serif font-medium tracking-[0.08em] bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent-seal)] transition-colors duration-250 cursor-pointer whitespace-nowrap rounded-none"
               >
-                <Feather className="w-3 h-3 opacity-95" />
-                <span>{t.nav.maintainer}</span>
+                {t.nav.maintainer}
               </button>
             </div>
 
-            {/* 移动端汉堡切换与语言/主题切换 */}
-            <div className="flex lg:hidden items-center gap-1.5">
+            {/* 移动端控制 */}
+            <div className="flex lg:hidden items-center gap-2">
               <div className="flex sm:hidden items-center gap-1.5">
                 <LanguageSwitcher variant="compact" />
                 <ThemeSwitcher variant="toggle" />
-
-                <button
-                  onClick={handleOpenMaintainer}
-                  className="px-2.5 py-1 text-[11px] rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-serif font-medium shadow-xs hover:opacity-90 whitespace-nowrap"
-                >
-                  {t.nav.join}
-                </button>
               </div>
               <button
                 onClick={toggleMobileMenu}
-                className="p-1.5 text-[var(--text-body)] hover:text-[var(--text-heading)] rounded-lg bg-[var(--theme-tab-bg)] border border-[var(--border)]"
+                className="p-2 text-[var(--ink)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
                 aria-label="切换菜单"
               >
                 {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -162,69 +148,59 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
         </div>
       </header>
 
-      {/* 移动端抽屉菜单 */}
+      {/* 移动端极简全宽菜单面板 */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="fixed inset-x-4 top-20 rounded-2xl bg-[var(--dialog-bg)] p-6 border border-[var(--border)] shadow-2xl flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-              <div className="flex items-center gap-2">
-                <img
-                  src={logoImg}
-                  alt="Logo"
-                  className="w-7 h-7 rounded bg-[var(--card-elevated)] p-0.5 border border-[var(--border)]"
-                />
-                <span className="font-serif font-bold text-[var(--text-heading)] text-sm">
-                  {t.nav.title}
-                </span>
-              </div>
+        <div className="fixed inset-0 z-50 lg:hidden bg-[var(--bg)] flex flex-col">
+          <div className="flex items-center justify-between px-5 h-14 border-b border-[var(--line)]">
+            <div className="flex items-center gap-2">
+              <span className="font-serif font-bold text-sm text-[var(--ink)] tracking-wider">
+                {t.nav.title}
+              </span>
               <ScholarSeal text={t.nav.sealText} subtext="致知" size="sm" variant="cinnabar" />
             </div>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 text-[var(--ink)] cursor-pointer"
+              aria-label="关闭菜单"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-            {/* 抽屉内主题切换器 */}
-            <ThemeSwitcher variant="drawer" />
-
-            {/* 抽屉内语言切换器 */}
-            <LanguageSwitcher variant="drawer" />
-
-            <div className="flex flex-col gap-1 pt-1 border-t border-[var(--border)]">
-              {t.nav.links.map((link) => (
+          <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col justify-between gap-10">
+            <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+              {t.nav.links.map((link, idx) => (
                 <button
                   key={link.href}
                   onClick={() => handleLinkClick(link.href)}
-                  className="flex items-center justify-between w-full p-2.5 text-left text-sm font-serif text-[var(--text-body)] hover:text-[var(--text-heading)] rounded-xl hover:bg-[var(--theme-hover-bg)] transition-colors cursor-pointer"
+                  className="flex items-center justify-between w-full py-4 text-left cursor-pointer group"
                 >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-serif text-xl font-medium text-[var(--ink)]">
+                      {link.label}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[var(--ink-muted)]" />
                 </button>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[var(--border)] flex flex-col gap-2.5">
+            <div className="space-y-6">
+              <ThemeSwitcher variant="drawer" />
+              <LanguageSwitcher variant="drawer" />
               <button
                 onClick={() => {
                   setMobileMenuOpen(false)
                   handleOpenMaintainer()
                 }}
                 onTouchStart={preloadMaintainerAssets}
-                className="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-serif font-medium text-sm flex items-center justify-center gap-2 shadow-sm hover:opacity-90 cursor-pointer"
+                className="w-full py-3.5 bg-[var(--ink)] text-[var(--bg)] font-serif text-sm font-medium tracking-[0.12em] cursor-pointer rounded-none"
               >
-                <MessageCircle className="w-4 h-4 text-amber-300 dark:text-[var(--primary-foreground)] opacity-95" />
-                <span>{t.nav.apply}</span>
+                {t.nav.apply}
               </button>
-
-              <a
-                href="https://github.com/gewu-academy"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-2.5 rounded-xl bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-[var(--text-body)] hover:text-[var(--text-heading)] font-serif text-sm flex items-center justify-center gap-2 border border-[var(--border)] transition-colors"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>{t.nav.githubOrg}</span>
-              </a>
             </div>
           </div>
         </div>

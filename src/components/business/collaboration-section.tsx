@@ -1,14 +1,8 @@
 import { useState } from 'react'
-import {
-  GitPullRequest,
-  MessageCircle,
-  Copy,
-  Check,
-  Calendar,
-  ArrowRight,
-} from 'lucide-react'
-import { GithubIcon } from '@/components/icons/github-icon'
-import { ScholarSeal } from '@/components/scholar-seal'
+import { ArrowRight, ArrowUpRight, Copy, Check } from 'lucide-react'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
+import { SectionHeader } from '@/components/ui/section-header'
+import { MagneticButton } from '@/components/ui/magnetic-button'
 import { preloadMaintainerAssets } from '@/lib/preload'
 import { COMMUNITY_INFO } from '@/data/community-data'
 import { useI18n } from '@/i18n'
@@ -38,114 +32,110 @@ export function CollaborationSection({ onOpenMaintainer }: CollaborationSectionP
   }
 
   return (
-    <section id="collaboration" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* 标头 */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <ScholarSeal text={t.collaboration.sealText} subtext={t.collaboration.sealSubtext} size="sm" variant="cinnabar" />
-            <span className="font-serif text-xs tracking-widest text-[var(--text-muted)] uppercase">
-              {t.collaboration.subtitle}
-            </span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[var(--text-heading)] tracking-tight mb-3">
-            {t.collaboration.title}
-          </h2>
-          <p className="font-serif text-sm sm:text-base text-[var(--text-body)] leading-relaxed">
-            {t.collaboration.desc}
-          </p>
-        </div>
+    <section id="collaboration" className="relative py-24 sm:py-32 bg-[var(--bg)]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHeader
+          indexLabel="§ 05"
+          sealText={t.collaboration.sealText}
+          sealSubtext={t.collaboration.sealSubtext}
+          subtitle={t.collaboration.subtitle}
+          title={t.collaboration.title}
+          description={t.collaboration.desc}
+        />
 
-        {/* 双翼核心协作卡片 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {/* 左侧通道：GitHub 开源协作 */}
-          <div className="scholar-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        {/* 双栏单线分割（无卡片） */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-b border-[var(--line)] md:divide-x md:divide-[var(--line)]">
+          {/* 左栏：GitHub */}
+          <div className="py-10 md:pr-12 border-b md:border-b-0 border-[var(--line)] flex flex-col justify-between gap-10">
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="p-3 rounded-xl bg-[var(--theme-tab-bg)] text-[var(--text-heading)] border border-[var(--border)]">
-                  <GithubIcon className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-serif px-2.5 py-1 rounded bg-[var(--theme-tab-bg)] text-[var(--text-muted)] border border-[var(--border)]">
-                  {t.collaboration.githubCard.tag}
-                </span>
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-6">
+                01 / {t.collaboration.githubCard.tag}
               </div>
 
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-heading)] mb-2">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--ink)] mb-3">
                 {t.collaboration.githubCard.title}
               </h3>
-              <p className="font-serif text-xs sm:text-sm text-[var(--text-body)] leading-relaxed mb-6">
+
+              <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed mb-8 max-w-md">
                 {t.collaboration.githubCard.desc}
               </p>
 
-              <div className="space-y-2 mb-6 text-xs sm:text-sm text-[var(--text-body)] font-serif">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] shrink-0" />
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[var(--ink-body)] font-serif">
+                <li className="flex items-start gap-3">
+                  <span className="font-mono text-[10px] text-[var(--ink-faint)] mt-1">—</span>
                   <span>{t.collaboration.githubCard.point1}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] shrink-0" />
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="font-mono text-[10px] text-[var(--ink-faint)] mt-1">—</span>
                   <span>{t.collaboration.githubCard.point2}</span>
-                </div>
-              </div>
+                </li>
+              </ul>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border)]">
+            <div>
               <a
                 href="https://github.com/gewu-academy"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-serif text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-xs transition-all"
+                className="btn-wipe inline-flex items-center justify-center gap-2.5 px-7 py-3.5 border border-[var(--line-strong)] text-xs sm:text-sm font-serif font-medium text-[var(--ink)] rounded-none"
               >
-                <GitPullRequest className="w-4 h-4 text-amber-300 dark:text-[var(--primary-foreground)] opacity-95" />
                 <span>{t.collaboration.githubCard.btn}</span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* 右侧通道：联系组织山长 Maintainer */}
-          <div className="scholar-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* 右栏：山长拜帖 */}
+          <div className="py-10 md:pl-12 flex flex-col justify-between gap-10">
             <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="p-3 rounded-xl bg-[var(--accent-seal)]/10 text-[var(--accent-seal)] border border-[var(--accent-seal)]/20">
-                  <MessageCircle className="w-5 h-5" />
-                </div>
-                <ScholarSeal text={t.collaboration.maintainerCard.sealText} subtext={t.collaboration.maintainerCard.sealSubtext} size="sm" variant="cinnabar" />
+              <div className="flex items-center justify-between mb-6">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--accent-seal)]">
+                  02 / MAINTAINER
+                </span>
+                <ScholarSeal
+                  text={t.collaboration.maintainerCard.sealText}
+                  subtext={t.collaboration.maintainerCard.sealSubtext}
+                  size="sm"
+                  variant="cinnabar"
+                />
               </div>
 
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-heading)] mb-2">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--ink)] mb-3">
                 {t.collaboration.maintainerCard.title}
               </h3>
-              <p className="font-serif text-xs sm:text-sm text-[var(--text-body)] leading-relaxed mb-6">
+
+              <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed mb-8 max-w-md">
                 {t.collaboration.maintainerCard.desc}
               </p>
 
-              {/* 微信复制栏 */}
-              <div className="p-3 rounded-xl bg-[var(--code-box-bg)] border border-[var(--border)] flex items-center justify-between gap-3 mb-6">
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-serif text-[var(--text-muted)]">
-                      {t.collaboration.maintainerCard.wechatLabel}
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--theme-tab-bg)] text-[var(--text-muted)] font-serif border border-[var(--border)]">
-                      {COMMUNITY_INFO.maintainerContact.region}
-                    </span>
-                  </div>
-                  <span className="font-mono text-sm font-bold text-[var(--text-heading)]">
+              {/* 极简微信单线复制条 */}
+              <div className="border-y border-[var(--line)] py-3.5 flex items-center justify-between gap-4">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+                    WECHAT
+                  </span>
+                  <span className="font-mono text-sm font-semibold text-[var(--ink)]">
                     {COMMUNITY_INFO.maintainerContact.wechat}
                   </span>
+                  <span className="font-serif text-[11px] text-[var(--ink-muted)]">
+                    ({COMMUNITY_INFO.maintainerContact.region})
+                  </span>
                 </div>
+
                 <button
                   onClick={handleCopyWechat}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-elevated)] hover:bg-[var(--theme-hover-bg)] text-xs font-serif text-[var(--text-body)] border border-[var(--border)] shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-[var(--ink)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
                 >
                   {copiedWechat ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-600 dark:text-emerald-400">{t.collaboration.maintainerCard.copiedBtn}</span>
+                      <Check className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
+                      <span className="text-[var(--accent-seal)]">
+                        {t.collaboration.maintainerCard.copiedBtn}
+                      </span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 opacity-60" />
+                      <Copy className="w-3.5 h-3.5" />
                       <span>{t.collaboration.maintainerCard.copyBtn}</span>
                     </>
                   )}
@@ -153,34 +143,32 @@ export function CollaborationSection({ onOpenMaintainer }: CollaborationSectionP
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border)]">
-              <button
+            <div>
+              <MagneticButton
+                variant="primary"
+                size="lg"
                 onClick={handleOpenMaintainer}
                 onMouseEnter={preloadMaintainerAssets}
                 onTouchStart={preloadMaintainerAssets}
-                className="w-full py-2.5 rounded-xl bg-[var(--card-elevated)] hover:bg-[var(--theme-hover-bg)] text-[var(--text-heading)] border border-[var(--border)] font-serif text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <span>{t.collaboration.maintainerCard.viewQrBtn}</span>
-                <ArrowRight className="w-4 h-4 opacity-60" />
-              </button>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+              </MagneticButton>
             </div>
           </div>
         </div>
 
-        {/* 每周常例圆桌说明 */}
-        <div className="rounded-2xl bg-[var(--theme-tab-bg)] border border-[var(--border)] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-sm">
-          <div className="flex items-center gap-3">
-            <Calendar className="w-5 h-5 text-[var(--text-body)] shrink-0" />
-            <div>
-              <span className="font-serif font-bold text-sm text-[var(--text-heading)] block">
-                {t.collaboration.weeklySync.title}
-              </span>
-              <span className="text-xs text-[var(--text-muted)] font-serif">
-                {t.collaboration.weeklySync.desc}
-              </span>
-            </div>
+        {/* 技术圆桌单行脚注 */}
+        <div className="py-5 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
+            <span className="font-serif font-bold text-[var(--ink)]">
+              {t.collaboration.weeklySync.title}
+            </span>
+            <span className="font-sans text-[var(--ink-muted)]">
+              {t.collaboration.weeklySync.desc}
+            </span>
           </div>
-          <span className="text-xs font-serif text-[var(--text-body)] px-3 py-1.5 rounded-lg bg-[var(--card-elevated)] border border-[var(--border)] shrink-0">
+          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--accent-seal)] shrink-0">
             {t.collaboration.weeklySync.tag}
           </span>
         </div>

@@ -2,7 +2,7 @@ import { useI18n } from '@/i18n'
 
 const ITEMS_ZH = [
   '穷理而格物',
-  'CODE SPEAKS LOUDER',
+  'CODE SPEAKS',
   '知行以致远',
   'AI & MULTI-AGENT',
   '开源协作共建',
@@ -10,7 +10,7 @@ const ITEMS_ZH = [
   '同侪互助内推',
   'GOLANG & RUST SYSTEMS',
   '拒绝浮躁套壳',
-  'DESIGN SYSTEM CRAFT',
+  'DESIGN SYSTEMS',
 ]
 
 const ITEMS_EN = [
@@ -21,11 +21,14 @@ const ITEMS_EN = [
   'PEER CODE REVIEW',
   'GOLANG & RUST SYSTEMS',
   'ZERO INFO GAP',
-  'DESIGN SYSTEM CRAFT',
+  'DESIGN SYSTEMS',
   'SHIP PRODUCTION WORK',
   'COMMUNITY REFERRALS',
 ]
 
+/**
+ * 纯白极简细线跑马灯带（同底色 · 1px 上下基准线 · 无黑块）
+ */
 export function KineticMarquee() {
   const { language } = useI18n()
   const items = language === 'en' ? ITEMS_EN : ITEMS_ZH
@@ -34,39 +37,36 @@ export function KineticMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="relative z-10 w-full overflow-hidden bg-[var(--marquee-bg)] text-[var(--marquee-fg)] border-y border-white/10 py-3.5 select-none"
+      className="relative z-10 w-full overflow-hidden bg-[var(--bg)] text-[var(--ink)] border-y border-[var(--line)] py-3.5 select-none"
     >
-      {/* 左右渐隐羽化边缘 */}
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28"
         style={{
-          background:
-            'linear-gradient(90deg, var(--marquee-bg) 0%, transparent 100%)',
+          background: 'linear-gradient(90deg, var(--bg) 0%, transparent 100%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28"
         style={{
-          background:
-            'linear-gradient(270deg, var(--marquee-bg) 0%, transparent 100%)',
+          background: 'linear-gradient(270deg, var(--bg) 0%, transparent 100%)',
         }}
       />
 
-      <div className="animate-marquee items-center gap-8">
+      <div className="animate-marquee items-center gap-10">
         {repeated.map((label, idx) => {
           const isCjk = /[\u4e00-\u9fa5]/.test(label)
           return (
-            <div key={`${label}-${idx}`} className="flex items-center gap-8 shrink-0">
+            <div key={`${label}-${idx}`} className="flex items-center gap-10 shrink-0">
               <span
                 className={
                   isCjk
-                    ? 'font-serif text-sm font-semibold tracking-[0.22em] opacity-95'
-                    : 'font-mono text-xs font-medium tracking-[0.24em] opacity-75'
+                    ? 'font-serif text-xs sm:text-sm font-medium tracking-[0.24em] text-[var(--ink)]'
+                    : 'font-mono text-[11px] font-normal tracking-[0.24em] text-[var(--ink-muted)]'
                 }
               >
                 {label}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-seal)] shadow-[0_0_8px_var(--accent-seal-glow)] shrink-0" />
+              <span className="font-mono text-[10px] text-[var(--ink-faint)]">/</span>
             </div>
           )
         })}

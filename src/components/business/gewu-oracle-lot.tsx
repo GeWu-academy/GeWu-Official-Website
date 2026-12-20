@@ -1,9 +1,12 @@
 import { useState, useRef } from 'react'
-import { RefreshCw, BookmarkCheck, Check, Feather } from 'lucide-react'
-import { ScholarSeal } from '@/components/scholar-seal'
+import { RefreshCw, Check, Copy } from 'lucide-react'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { useI18n } from '@/i18n'
-import { animateOracleCast, useCardTilt } from '@/animation'
+import { animateOracleCast } from '@/animation'
 
+/**
+ * 极简印本风格灵签（锐利细线框 · 无圆角无阴影无渐变）
+ */
 export function GewuOracleLot() {
   const { t } = useI18n()
   const lots = t.oracle.lots
@@ -11,7 +14,7 @@ export function GewuOracleLot() {
   const [isCasting, setIsCasting] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const cardRef = useCardTilt<HTMLDivElement>({ maxRotation: 4, scale: 1.01 })
+  const cardRef = useRef<HTMLDivElement>(null)
   const sealRef = useRef<HTMLDivElement>(null)
 
   const lot = lots[currentLotIndex] || lots[0]
@@ -40,32 +43,32 @@ export function GewuOracleLot() {
   }
 
   return (
-    <div className="w-full max-w-xl mx-auto">
-      {/* 宣纸竹简与黑曜晶石自适应卡片主体 */}
+    <div className="w-full max-w-3xl">
       <div
         ref={cardRef}
-        className="relative rounded-3xl bg-gradient-to-b from-[#fbfbfa] to-[#f4f2ea] dark:from-[#0c0c0e] dark:to-[#000000] border border-stone-200/90 dark:border-white/[0.12] p-6 sm:p-8 shadow-[0_12px_40px_rgba(28,25,23,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.12)] overflow-hidden transition-all duration-500 backdrop-blur-md"
+        className="relative border border-[var(--line-strong)] bg-[var(--bg)] p-7 sm:p-12 rounded-none"
       >
-        {/* 背景素淡花窗水墨晕边 */}
-        <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-[var(--border)]/30 to-transparent rounded-bl-full pointer-events-none" />
-        <div className="absolute -bottom-8 -left-8 w-36 h-36 bg-gradient-to-tr from-[var(--accent-seal)]/5 dark:from-amber-500/10 to-transparent rounded-tr-full pointer-events-none" />
-
-        {/* 顶部标题栏：印章与签次 */}
-        <div className="relative z-10 flex items-center justify-between pb-5 border-b border-[var(--border)] mb-6">
-          <div className="flex items-center gap-3">
+        {/* 顶栏：印章与摇签按钮 */}
+        <div className="flex items-center justify-between pb-6 border-b border-[var(--line)] mb-8">
+          <div className="flex items-center gap-3.5">
             <div ref={sealRef}>
-              <ScholarSeal text={t.oracle.sealText} subtext={t.oracle.sealSubtext} size="md" variant="cinnabar" />
+              <ScholarSeal
+                text={t.oracle.sealText}
+                subtext={t.oracle.sealSubtext}
+                size="md"
+                variant="cinnabar"
+              />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-serif font-bold text-lg text-[var(--text-heading)] tracking-wide">
+              <div className="flex items-center gap-3">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[var(--ink)] tracking-wide">
                   {t.oracle.cardTitle}
                 </h3>
-                <span className="px-2 py-0.5 rounded text-[11px] font-serif font-medium bg-[var(--accent-seal)]/10 text-[var(--accent-seal)] border border-[var(--accent-seal)]/20">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--accent-seal)] border border-[var(--accent-seal)]/50 px-1.5 py-0.5">
                   {lot.tier}
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-muted)] font-serif">
+              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] mt-0.5">
                 {t.oracle.todayMottoTag}
               </p>
             </div>
@@ -74,81 +77,77 @@ export function GewuOracleLot() {
           <button
             onClick={handleCastLot}
             disabled={isCasting}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card-elevated)] text-xs font-serif text-[var(--text-body)] border border-[var(--border)] hover:text-[var(--text-heading)] hover:bg-[var(--theme-hover-bg)] shadow-xs transition-all cursor-pointer active:scale-95 disabled:opacity-50"
-            title={t.oracle.redrawBtn}
+            className="btn-wipe inline-flex items-center gap-2 px-4 py-2 border border-[var(--line-strong)] font-serif text-xs text-[var(--ink)] cursor-pointer disabled:opacity-40 rounded-none"
           >
-            <RefreshCw
-              className={`w-3.5 h-3.5 text-[var(--text-muted)] ${isCasting ? 'animate-spin' : ''}`}
-            />
+            <RefreshCw className={`w-3.5 h-3.5 ${isCasting ? 'animate-spin' : ''}`} />
             <span>{isCasting ? t.oracle.redrawingBtn : t.oracle.redrawBtn}</span>
           </button>
         </div>
 
-        {/* 核心竹简签文区 */}
+        {/* 签文主体 */}
         <div
-          className={`relative z-10 transition-all duration-500 ${
-            isCasting ? 'opacity-30 scale-95 blur-[1px]' : 'opacity-100 scale-100'
+          className={`transition-all duration-300 ${
+            isCasting ? 'opacity-20' : 'opacity-100'
           }`}
         >
-          {/* 经典名言金句 */}
-          <div className="p-5 rounded-2xl bg-[var(--card-bg)] border border-[var(--border)] mb-5 relative shadow-xs backdrop-blur-sm">
-            <Feather className="absolute top-3.5 right-3.5 w-4 h-4 text-[var(--text-muted)] opacity-40 pointer-events-none" />
-            <blockquote className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-heading)] tracking-wide leading-relaxed mb-2">
-              “{lot.motto}”
-            </blockquote>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-[var(--text-muted)] font-serif">
-              <span>{t.oracle.sourcePrefix} {lot.source}</span>
-              <span className="text-[var(--text-body)] font-medium">
-                {t.oracle.disciplinePrefix}{lot.direction}
-              </span>
-            </div>
+          <blockquote className="font-serif text-2xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight leading-snug mb-5">
+            “{lot.motto}”
+          </blockquote>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ink-muted)] font-serif mb-10 pb-6 border-b border-[var(--line)]">
+            <span>{t.oracle.sourcePrefix} {lot.source}</span>
+            <span className="font-mono text-[11px] text-[var(--ink)]">
+              {t.oracle.disciplinePrefix}{lot.direction}
+            </span>
           </div>
 
-          {/* 宜忌研析 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs font-serif">
-            <div className="p-3.5 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/20 dark:border-emerald-500/25 flex flex-col gap-1">
-              <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0" />
+          {/* 宜 / 忌 双栏细线分割 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-[var(--line)] border-b border-[var(--line)] pb-6 mb-6 gap-6 sm:gap-0">
+            <div className="sm:pr-8">
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink)] mb-2">
                 {t.oracle.dosLabel}
-              </span>
-              <span className="text-[var(--text-body)] leading-relaxed font-sans text-[13px]">
+              </div>
+              <p className="font-serif text-sm text-[var(--ink-body)] leading-relaxed">
                 {lot.dos}
-              </span>
+              </p>
             </div>
-
-            <div className="p-3.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/30 border border-amber-500/20 dark:border-amber-500/25 flex flex-col gap-1">
-              <span className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400 shrink-0" />
+            <div className="sm:pl-8">
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--accent-seal)] mb-2">
                 {t.oracle.dontsLabel}
-              </span>
-              <span className="text-[var(--text-body)] leading-relaxed font-sans text-[13px]">
+              </div>
+              <p className="font-serif text-sm text-[var(--ink-body)] leading-relaxed">
                 {lot.donts}
-              </span>
+              </p>
             </div>
           </div>
 
-          {/* 底部操作与书院印记 */}
-          <div className="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+          {/* 底部收存 */}
+          <div className="flex items-center justify-between">
             <button
               onClick={handleCopyMotto}
-              className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-heading)] font-serif transition-colors cursor-pointer"
+              className="hairline-link text-xs font-serif text-[var(--ink)] cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-600 dark:text-emerald-400 font-sans">{t.oracle.savedBtn}</span>
+                  <Check className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
+                  <span className="text-[var(--accent-seal)]">{t.oracle.savedBtn}</span>
                 </>
               ) : (
                 <>
-                  <BookmarkCheck className="w-3.5 h-3.5 opacity-60" />
+                  <Copy className="w-3.5 h-3.5 opacity-70" />
                   <span>{t.oracle.saveBtn}</span>
                 </>
               )}
             </button>
 
-            <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-serif">
-              <span className="italic">{t.oracle.footerQuote}</span>
-              <ScholarSeal text={t.oracle.footerSealText} subtext={t.oracle.footerSealSubtext} size="sm" variant="outline" />
+            <div className="flex items-center gap-2.5 font-serif text-[11px] text-[var(--ink-muted)]">
+              <span>{t.oracle.footerQuote}</span>
+              <ScholarSeal
+                text={t.oracle.footerSealText}
+                subtext={t.oracle.footerSealSubtext}
+                size="sm"
+                variant="outline"
+              />
             </div>
           </div>
         </div>

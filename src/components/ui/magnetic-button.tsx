@@ -1,5 +1,4 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import { useMagnetic } from '@/animation'
 import { cn } from '@/lib/utils'
 
 export interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,50 +11,42 @@ export interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElem
 
 const variantClasses: Record<NonNullable<MagneticButtonProps['variant']>, string> = {
   primary:
-    'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--btn-primary-shadow)] hover:shadow-[var(--btn-primary-shadow-hover)] border border-transparent',
+    'bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] hover:bg-transparent hover:text-[var(--ink)]',
   seal:
-    'bg-[var(--accent-seal)] text-white shadow-[0_6px_22px_-6px_var(--accent-seal-glow)] hover:brightness-110 border border-white/15',
+    'bg-[var(--accent-seal)] text-white border border-[var(--accent-seal)] hover:bg-[var(--ink)] hover:border-[var(--ink)]',
   secondary:
-    'bg-[var(--card-elevated)] text-[var(--text-heading)] border border-[var(--border-strong)] hover:bg-[var(--theme-hover-bg)] hover:border-[var(--accent-seal)]/40 shadow-xs',
+    'btn-wipe bg-transparent text-[var(--ink)] border border-[var(--line-strong)]',
   ghost:
-    'bg-transparent text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--theme-tab-bg)] border border-transparent',
+    'bg-transparent text-[var(--ink-muted)] hover:text-[var(--ink)] border border-transparent',
 }
 
 const sizeClasses: Record<NonNullable<MagneticButtonProps['size']>, string> = {
-  sm: 'px-3.5 py-2 text-xs rounded-xl gap-1.5',
-  md: 'px-5 py-2.5 text-sm rounded-xl gap-2',
-  lg: 'px-6 py-3.5 text-sm rounded-2xl gap-2.5',
+  sm: 'px-4 py-2 text-xs gap-2',
+  md: 'px-5 py-2.5 text-xs tracking-[0.08em] gap-2',
+  lg: 'px-7 py-3.5 text-xs sm:text-sm tracking-[0.08em] gap-2.5',
 }
 
+/**
+ * 锐利直角线条按钮（0px 圆角 · 擦除式填充动效）
+ */
 export function MagneticButton({
   children,
   variant = 'primary',
   size = 'md',
-  strength = 0.22,
-  shimmer = false,
   className = '',
   ...props
 }: MagneticButtonProps) {
-  const ref = useMagnetic<HTMLButtonElement>({ strength })
-
   return (
     <button
-      ref={ref}
       className={cn(
-        'group/btn relative inline-flex items-center justify-center overflow-hidden font-serif font-medium tracking-wide transition-all duration-200 cursor-pointer active:scale-[0.97] select-none',
+        'group/btn relative inline-flex items-center justify-center rounded-none font-serif font-medium transition-colors duration-300 cursor-pointer select-none whitespace-nowrap',
         variantClasses[variant],
         sizeClasses[size],
         className
       )}
       {...props}
     >
-      {shimmer && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover/btn:translate-x-full"
-        />
-      )}
-      <span className="relative z-10 inline-flex items-center gap-inherit">
+      <span className="relative z-10 inline-flex items-center gap-2">
         {children}
       </span>
     </button>

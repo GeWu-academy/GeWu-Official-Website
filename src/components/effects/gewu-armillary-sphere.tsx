@@ -5,7 +5,6 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RotateCw, Compass } from 'lucide-react'
-import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { useI18n } from '@/i18n'
 import { useThemeStore } from '@/store/use-theme-store'
 import { useUIStore, type SphereMode } from '@/store/use-ui-store'
@@ -521,72 +520,98 @@ export function GewuArmillarySphere({
     <div
       className={`relative w-full h-full flex flex-col items-center justify-center select-none ${className}`}
     >
-      {/* 宣纸底衬与轻边框（随主题自适应） */}
-      <div className="absolute inset-2 sm:inset-4 rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] pointer-events-none shadow-[var(--card-shadow)] backdrop-blur-md transition-all" />
+      {/* 四角极细制图十字标尺（开放画布 · 无边框卡片包裹） */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 font-mono text-[11px] leading-none text-[var(--ink-faint)]"
+      >
+        +
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 font-mono text-[11px] leading-none text-[var(--ink-faint)]"
+      >
+        +
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 font-mono text-[11px] leading-none text-[var(--ink-faint)]"
+      >
+        +
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 font-mono text-[11px] leading-none text-[var(--ink-faint)]"
+      >
+        +
+      </span>
 
-      {/* 3D 渲染画布挂载容器 */}
+      {/* 3D 渲染画布挂载容器（自由悬浮于纯白画布） */}
       <div
         ref={mountRef}
         className="w-full h-full min-h-[360px] sm:min-h-[460px] cursor-grab active:cursor-grabbing relative z-10"
       />
 
-      {/* 左上角：格物浑天仪印鉴与题旨 */}
-      <div className="absolute top-5 left-5 z-20 flex items-center gap-2.5 pointer-events-none">
-        <ScholarSeal text={t.armillary.sealText} subtext={t.armillary.sealSubtext} size="sm" variant="cinnabar" />
-        <div className="flex flex-col">
-          <span className="font-serif text-xs font-semibold text-[var(--text-heading)] tracking-wider">
-            {t.armillary.title}
-          </span>
-          <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest uppercase">
-            {t.armillary.subtitle}
-          </span>
-        </div>
+      {/* 左上角：极简编号题标 */}
+      <div className="absolute top-4 left-4 z-20 flex flex-col pointer-events-none">
+        <span className="font-mono text-[10px] tracking-[0.22em] text-[var(--ink-muted)] uppercase">
+          FIG. 01 — {t.armillary.subtitle}
+        </span>
+        <span className="font-serif text-xs font-medium text-[var(--ink)] tracking-wider mt-0.5">
+          {t.armillary.title}
+        </span>
       </div>
 
-      {/* 右上角：交互模式切换器 */}
+      {/* 右上角：无框极简下划线模式切换 */}
       {showControls && (
-        <div className="absolute top-5 right-5 z-20 flex items-center gap-1.5 p-1 rounded-xl bg-[var(--card-elevated)] border border-[var(--border)] shadow-xs backdrop-blur-md">
-          {(['celestial', 'crystal', 'constellation'] as SphereMode[]).map((mode) => (
-            <button
-              key={mode}
-              onClick={() => setActiveMode(mode)}
-              className={`px-2.5 py-1 text-[11px] rounded-lg font-serif transition-all cursor-pointer ${
-                activeMode === mode
-                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs font-medium'
-                  : 'text-[var(--text-body)] hover:text-[var(--text-heading)] hover:bg-[var(--theme-tab-bg)]'
-              }`}
-              title={
-                mode === 'celestial'
-                  ? t.armillary.celestialTip
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-4">
+          {(['celestial', 'crystal', 'constellation'] as SphereMode[]).map((mode) => {
+            const isActive = activeMode === mode
+            return (
+              <button
+                key={mode}
+                onClick={() => setActiveMode(mode)}
+                className={`relative pb-1 text-[11px] font-serif transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[var(--ink)] font-semibold'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+                title={
+                  mode === 'celestial'
+                    ? t.armillary.celestialTip
+                    : mode === 'crystal'
+                    ? t.armillary.crystalTip
+                    : t.armillary.constellationTip
+                }
+              >
+                {mode === 'celestial'
+                  ? t.armillary.celestialMode
                   : mode === 'crystal'
-                  ? t.armillary.crystalTip
-                  : t.armillary.constellationTip
-              }
-            >
-              {mode === 'celestial'
-                ? t.armillary.celestialMode
-                : mode === 'crystal'
-                ? t.armillary.crystalMode
-                : t.armillary.constellationMode}
-            </button>
-          ))}
+                  ? t.armillary.crystalMode
+                  : t.armillary.constellationMode}
+                {isActive && (
+                  <span className="absolute inset-x-0 bottom-0 h-px bg-[var(--accent-seal)]" />
+                )}
+              </button>
+            )
+          })}
           <button
             onClick={handleResetRotation}
-            className="p-1 text-[var(--text-muted)] hover:text-[var(--text-heading)] rounded-lg hover:bg-[var(--theme-tab-bg)] transition-colors ml-0.5 cursor-pointer"
+            className="pb-1 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
             title={t.armillary.resetTip}
           >
-            <RotateCw className="w-3.5 h-3.5" />
+            <RotateCw className="w-3 h-3" />
           </button>
         </div>
       )}
 
-      {/* 底部禅意引导文字 */}
-      <div className="absolute bottom-4 inset-x-6 z-20 flex items-center justify-between text-[11px] text-[var(--text-muted)] font-serif border-t border-[var(--border)] pt-2.5 pointer-events-none">
-        <span className="flex items-center gap-1.5 text-[var(--text-muted)]">
+      {/* 底部极细基准线注脚 */}
+      <div className="absolute bottom-3 inset-x-4 z-20 flex items-center justify-between text-[10px] text-[var(--ink-muted)] font-mono tracking-wider border-t border-[var(--line)] pt-2.5 pointer-events-none">
+        <span className="flex items-center gap-1.5">
           <Compass className="w-3 h-3 opacity-60" />
-          <span>{t.armillary.guideInteraction}</span>
+          <span className="font-serif tracking-wide">{t.armillary.guideInteraction}</span>
         </span>
-        <span className="text-[var(--text-muted)] opacity-80 hidden sm:inline tracking-wider">
+        <span className="hidden sm:inline font-serif tracking-widest opacity-80">
           {t.armillary.quote}
         </span>
       </div>
