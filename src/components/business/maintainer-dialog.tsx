@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, Copy, Check, MessageCircle, Mail } from 'lucide-react'
 import { COMMUNITY_INFO } from '@/data/community-data'
-import { ScholarSeal } from '@/components/scholar-seal'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { useI18n } from '@/i18n'
 import { useUIStore } from '@/store/use-ui-store'
 import logoImg from '@/assets/logo.webp'

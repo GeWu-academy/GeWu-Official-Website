@@ -1,9 +1,9 @@
 import { useRef, useEffect } from 'react'
 import { Menu, X, ArrowUpRight, MessageCircle, Feather } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/github-icon'
-import { ScholarSeal } from '@/components/scholar-seal'
-import { ThemeSwitcher } from '@/components/theme-switcher'
-import { LanguageSwitcher } from '@/components/language-switcher'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
+import { ThemeSwitcher } from '@/components/layout/theme-switcher'
+import { LanguageSwitcher } from '@/components/layout/language-switcher'
 import { useI18n } from '@/i18n'
 import { useUIStore } from '@/store/use-ui-store'
 import logoImg from '@/assets/logo.webp'
@@ -54,10 +54,10 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
     <>
       <header
         ref={navRef}
-        className="absolute top-0 left-0 right-0 z-40 py-2 sm:py-2.5"
+        className="fixed top-0 left-0 right-0 z-40 py-2.5 sm:py-3"
       >
         <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
-          <nav className="mx-auto flex items-center justify-between rounded-xl px-2.5 py-1 sm:px-3.5 sm:py-1.5 bg-[var(--nav-bg)] border border-[var(--border)] shadow-[var(--card-shadow)] backdrop-blur-md transition-all">
+          <nav className="mx-auto flex items-center justify-between rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 bg-[var(--nav-bg)] border border-[var(--border-strong)]/70 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all">
             {/* Logo 区域 */}
             <a
               href="#"
@@ -130,9 +130,9 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
                 onClick={handleOpenMaintainer}
                 onMouseEnter={preloadMaintainerAssets}
                 onTouchStart={preloadMaintainerAssets}
-                className="flex items-center gap-1 px-3 py-1 text-xs font-serif font-medium text-[var(--primary-foreground)] bg-[var(--primary)] hover:opacity-90 rounded-lg shadow-xs hover:shadow transition-all cursor-pointer whitespace-nowrap"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-medium text-white bg-[var(--accent-seal)] hover:brightness-110 rounded-xl shadow-[0_4px_14px_-4px_var(--accent-seal-glow)] transition-all cursor-pointer whitespace-nowrap"
               >
-                <Feather className="w-3 h-3 text-amber-300 dark:text-[var(--primary-foreground)] opacity-95" />
+                <Feather className="w-3 h-3 opacity-95" />
                 <span>{t.nav.maintainer}</span>
               </button>
             </div>

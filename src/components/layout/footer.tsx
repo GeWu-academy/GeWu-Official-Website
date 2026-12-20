@@ -1,7 +1,7 @@
 import { ArrowUp, Heart } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/github-icon'
-import { ScholarSeal } from '@/components/scholar-seal'
-import { LanguageSwitcher } from '@/components/language-switcher'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
+import { LanguageSwitcher } from '@/components/layout/language-switcher'
 import logoImg from '@/assets/logo.webp'
 import { useI18n } from '@/i18n'
 

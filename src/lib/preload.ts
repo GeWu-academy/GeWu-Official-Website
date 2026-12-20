@@ -58,7 +58,7 @@ export function preloadMaintainerAssets(): void {
   maintainerPrefetched = true
 
   // 1. 预加载组件代码分包
-  import('@/components/maintainer-dialog').catch(() => {})
+  import('@/components/business/maintainer-dialog').catch(() => {})
 
   // 2. 预加载二维码高清图片
   import('@/assets/maintainer-qr.webp').then((mod) => {

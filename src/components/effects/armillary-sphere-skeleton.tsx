@@ -1,4 +1,4 @@
-import { ScholarSeal } from '@/components/scholar-seal'
+import { ScholarSeal } from '@/components/ui/scholar-seal'
 
 interface ArmillarySphereSkeletonProps {
   className?: string
