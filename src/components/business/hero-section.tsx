@@ -1,6 +1,5 @@
 import { useRef, useEffect } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { MagneticButton } from '@/components/ui/magnetic-button'
 import { preloadMaintainerAssets } from '@/lib/preload'
 import { COMMUNITY_INFO } from '@/data/community-data'
@@ -81,10 +80,7 @@ export function HeroSection({
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* 顶部单行坐标注栏 */}
         <div className="flex items-center justify-between border-b border-[var(--line)] py-3.5 text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-[var(--ink-muted)] uppercase">
-          <div className="flex items-center gap-3">
-            <ScholarSeal text={t.hero.sealText || '格物'} subtext="" size="sm" variant="cinnabar" />
-            <span>{t.hero.badge}</span>
-          </div>
+          <span>{t.hero.badge}</span>
           <span className="hidden sm:inline">GEWU ACADEMY / OPEN SOURCE</span>
         </div>
 
