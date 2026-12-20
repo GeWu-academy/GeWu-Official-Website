@@ -8,7 +8,6 @@ export const zh: TranslationsSchema = {
     sealSubtext: '',
     links: [
       { label: '书院宗要', href: '#philosophy' },
-      { label: '乾坤研习', href: '#celestial-lab' },
       { label: '研习方向', href: '#tech-directions' },
       { label: '经世实作', href: '#projects' },
       { label: '格物问策', href: '#oracle-lot' },

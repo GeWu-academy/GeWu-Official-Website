@@ -8,7 +8,6 @@ export const en: TranslationsSchema = {
     sealSubtext: '',
     links: [
       { label: 'Philosophy', href: '#philosophy' },
-      { label: 'Celestial Lab', href: '#celestial-lab' },
       { label: 'Disciplines', href: '#tech-directions' },
       { label: 'Projects', href: '#projects' },
       { label: 'Zen Oracle', href: '#oracle-lot' },

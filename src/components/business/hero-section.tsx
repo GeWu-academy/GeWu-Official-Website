@@ -1,25 +1,21 @@
-import { useRef, useEffect, lazy, Suspense } from 'react'
+import { useRef, useEffect } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { MagneticButton } from '@/components/ui/magnetic-button'
-import { ArmillarySphereSkeleton } from '@/components/effects/armillary-sphere-skeleton'
 import { preloadMaintainerAssets } from '@/lib/preload'
 import { COMMUNITY_INFO } from '@/data/community-data'
 import { useI18n } from '@/i18n'
 import { useUIStore } from '@/store/use-ui-store'
 import { gsap, AnimatedCounter } from '@/animation'
 
-const GewuArmillarySphere = lazy(() =>
-  import('@/components/effects/gewu-armillary-sphere').then((mod) => ({
-    default: mod.GewuArmillarySphere,
-  }))
-)
-
 interface HeroSectionProps {
   onOpenMaintainer?: () => void
   onExploreDirections?: () => void
 }
 
+/**
+ * 纯白极简排版首屏（无 3D 模型 · 无大卡片包裹 · 仅线条与留白）
+ */
 export function HeroSection({
   onOpenMaintainer,
   onExploreDirections,
@@ -28,9 +24,8 @@ export function HeroSection({
   const openMaintainerModal = useUIStore((s) => s.openMaintainerModal)
   const metrics = t.hero?.metrics || COMMUNITY_INFO.metrics
   const containerRef = useRef<HTMLDivElement>(null)
-  const leftColRef = useRef<HTMLDivElement>(null)
-  const rightColRef = useRef<HTMLDivElement>(null)
   const titleLinesRef = useRef<HTMLHeadingElement>(null)
+  const subRef = useRef<HTMLDivElement>(null)
   const metricsRef = useRef<HTMLDivElement>(null)
 
   const handleOpenMaintainer = () => {
@@ -57,27 +52,21 @@ export function HeroSection({
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
       tl.fromTo(
-        leftColRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, delay: 0.05 }
+        titleLinesRef.current?.children || [],
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, delay: 0.05 }
       )
         .fromTo(
-          titleLinesRef.current?.children || [],
-          { opacity: 0, y: 22 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 },
-          '-=0.5'
-        )
-        .fromTo(
-          rightColRef.current,
-          { opacity: 0, scale: 0.96 },
-          { opacity: 1, scale: 1, duration: 1.0, ease: 'expo.out' },
-          '-=0.65'
+          subRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.7 },
+          '-=0.45'
         )
         .fromTo(
           metricsRef.current?.children || [],
           { opacity: 0, y: 10 },
           { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 },
-          '-=0.45'
+          '-=0.35'
         )
     }, containerRef)
 
@@ -90,37 +79,40 @@ export function HeroSection({
       className="relative pt-16 sm:pt-20 bg-[var(--bg)]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* 顶部极简坐标注行 */}
+        {/* 顶部单行坐标注栏 */}
         <div className="flex items-center justify-between border-b border-[var(--line)] py-3.5 text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-[var(--ink-muted)] uppercase">
           <div className="flex items-center gap-3">
             <ScholarSeal text={t.hero.sealText || '格物'} subtext="" size="sm" variant="cinnabar" />
             <span>{t.hero.badge}</span>
           </div>
-          <span className="hidden sm:inline">GEWU ACADEMY / EST. OPEN SOURCE</span>
+          <span className="hidden sm:inline">GEWU ACADEMY / OPEN SOURCE</span>
         </div>
 
-        {/* 主体开放式分栏：左文右 3D 雕塑（无卡片包裹） */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[68vh] py-12 lg:py-16 gap-10 lg:gap-6">
-          {/* 左侧：纪念碑级衬线标题与克制操作 */}
-          <div ref={leftColRef} className="lg:col-span-6 flex flex-col items-start text-left lg:pr-8">
-            <h1
-              ref={titleLinesRef}
-              className="font-serif text-[2.85rem] sm:text-6xl lg:text-[4.5rem] font-bold tracking-[-0.025em] text-[var(--ink)] leading-[1.08] mb-8"
-            >
-              <span className="block">{t.hero.titleLine1}</span>
-              <span className="block mt-2 text-[var(--ink)]">{t.hero.titleLine2}</span>
-            </h1>
+        {/* 主体纪念碑排版区（极简克制 · 大面积留白） */}
+        <div className="py-20 sm:py-28 lg:py-36">
+          <h1
+            ref={titleLinesRef}
+            className="font-serif text-[3rem] sm:text-[4.5rem] lg:text-[6.25rem] font-bold tracking-[-0.03em] text-[var(--ink)] leading-[1.06] max-w-5xl"
+          >
+            <span className="block">{t.hero.titleLine1}</span>
+            <span className="block mt-2 sm:mt-3">{t.hero.titleLine2}</span>
+          </h1>
 
-            <div className="border-l border-[var(--accent-seal)] pl-5 mb-10 max-w-md">
+          {/* 副文与行动栏：细线顶分两栏 */}
+          <div
+            ref={subRef}
+            className="mt-12 sm:mt-16 pt-8 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
+          >
+            <div className="lg:col-span-6 border-l border-[var(--accent-seal)] pl-5">
               <p className="font-serif text-base sm:text-lg text-[var(--ink)] leading-relaxed mb-1.5">
                 {t.hero.descriptionQuote}
               </p>
-              <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed">
+              <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed max-w-md">
                 {t.hero.descriptionBody}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-4">
               <MagneticButton variant="primary" size="lg" onClick={handleExploreDirections}>
                 <span>{t.hero.exploreBtn}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
@@ -147,20 +139,9 @@ export function HeroSection({
               </a>
             </div>
           </div>
-
-          {/* 右侧：自由悬浮于纯白画布的 3D 格物乾坤仪 */}
-          <div
-            ref={rightColRef}
-            id="celestial-lab"
-            className="lg:col-span-6 relative w-full h-[380px] sm:h-[460px] lg:h-[520px] lg:border-l lg:border-[var(--line)] lg:pl-6"
-          >
-            <Suspense fallback={<ArmillarySphereSkeleton />}>
-              <GewuArmillarySphere interactive={true} showControls={true} />
-            </Suspense>
-          </div>
         </div>
 
-        {/* 底部 4 列细线指标台账（纯线条分割，零卡片） */}
+        {/* 底部 4 列细线指标行 */}
         <div
           ref={metricsRef}
           className="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--line)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]"

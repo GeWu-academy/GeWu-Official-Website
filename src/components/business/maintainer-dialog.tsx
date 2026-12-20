@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import { X, Copy, Check, MessageCircle, Mail } from 'lucide-react'
+import { X, Copy, Check, ArrowUpRight, Download } from 'lucide-react'
 import { COMMUNITY_INFO } from '@/data/community-data'
 import { ScholarSeal } from '@/components/ui/scholar-seal'
 import { useI18n } from '@/i18n'
 import { useUIStore } from '@/store/use-ui-store'
-import logoImg from '@/assets/logo.webp'
 import maintainerQrImg from '@/assets/maintainer-qr.webp'
 import { gsap } from '@/animation'
 
@@ -13,6 +12,9 @@ interface MaintainerDialogProps {
   onClose?: () => void
 }
 
+/**
+ * 极简瑞士编辑风 · 山长拜帖弹窗（0px 直角 · 1px 细线分割 · 无嵌套卡片）
+ */
 export function MaintainerDialog({ isOpen: propIsOpen, onClose: propOnClose }: MaintainerDialogProps) {
   const storeIsOpen = useUIStore((s) => s.isMaintainerOpen)
   const storeClose = useUIStore((s) => s.closeMaintainerModal)
@@ -35,8 +37,8 @@ export function MaintainerDialog({ isOpen: propIsOpen, onClose: propOnClose }: M
       if (modalRef.current) {
         gsap.fromTo(
           modalRef.current,
-          { scale: 0.94, opacity: 0, y: 16 },
-          { scale: 1, opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.5)' }
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }
         )
       }
     } else {
@@ -63,176 +65,163 @@ export function MaintainerDialog({ isOpen: propIsOpen, onClose: propOnClose }: M
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* 遮罩 */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+      {/* 极简半透明黑遮罩 */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200"
+        className="fixed inset-0 bg-black/45 transition-opacity duration-200"
         onClick={onClose}
       />
 
-      {/* 拜帖模态框主体 */}
+      {/* 拜帖主体：0px 直角 · 1px 强基准线 · 双栏一屏展示 */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl bg-[var(--dialog-bg)] border border-[var(--border)] p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.45)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.85)] z-10 backdrop-blur-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.maintainerModal.title}
+        className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[var(--bg)] border border-[var(--line-strong)] rounded-none"
       >
-        {/* 关闭按钮 */}
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--theme-tab-bg)] transition-colors cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* 顶部标题与拜帖印签 */}
-        <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-[var(--border)]">
-          <div className="w-11 h-11 rounded-2xl p-1 bg-[var(--card-elevated)] border border-[var(--border)] overflow-hidden shadow-2xs">
-            <img
-              src={logoImg}
-              alt={t.nav.title}
-              width={44}
-              height={44}
-              decoding="async"
-              className="w-full h-full object-contain"
+        {/* 顶栏 */}
+        <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-[var(--line)]">
+          <div className="flex items-center gap-3">
+            <ScholarSeal
+              text={t.maintainerModal.sealText}
+              subtext={t.maintainerModal.sealSubtext}
+              size="sm"
+              variant="cinnabar"
             />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-serif font-bold text-lg text-[var(--text-heading)]">
+            <div>
+              <h3 className="font-serif font-bold text-base sm:text-lg text-[var(--ink)] tracking-wide">
                 {t.maintainerModal.title}
               </h3>
-              <ScholarSeal text={t.maintainerModal.sealText} subtext={t.maintainerModal.sealSubtext} size="sm" variant="cinnabar" />
+              <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)] mt-0.5">
+                {t.maintainerModal.tagline}
+              </p>
             </div>
-            <p className="text-xs text-[var(--text-muted)] font-serif">
-              {t.maintainerModal.tagline}
-            </p>
           </div>
+
+          <button
+            onClick={onClose}
+            aria-label={t.maintainerModal.closeBtn}
+            className="p-2 text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* 核心指引 */}
-        <div className="p-3.5 rounded-xl bg-[var(--theme-tab-bg)] border border-[var(--border)] mb-5 text-xs text-[var(--text-body)] font-serif leading-relaxed">
-          {t.maintainerModal.tipPrefix}
-          <span className="font-bold text-[var(--text-heading)] font-sans block mt-0.5">
-            {t.maintainerModal.tipHighlight}
-          </span>
-          {t.maintainerModal.tipSuffix}
-        </div>
+        {/* 主体双栏（中线 1px 分割，零嵌套盒子） */}
+        <div className="grid grid-cols-1 md:grid-cols-12 md:divide-x md:divide-[var(--line)]">
+          {/* 左栏：说明 + 联系方式细线台账 */}
+          <div className="md:col-span-7 px-6 sm:px-8 py-7 flex flex-col justify-between gap-8 border-b md:border-b-0 border-[var(--line)]">
+            <div className="border-l border-[var(--accent-seal)] pl-4">
+              <p className="font-serif text-xs sm:text-sm text-[var(--ink-body)] leading-relaxed">
+                {t.maintainerModal.tipPrefix}
+              </p>
+              <p className="font-sans text-xs sm:text-sm font-semibold text-[var(--ink)] my-1.5">
+                {t.maintainerModal.tipHighlight}
+              </p>
+              <p className="font-serif text-xs text-[var(--ink-muted)]">
+                {t.maintainerModal.tipSuffix}
+              </p>
+            </div>
 
-        {/* 联系方式条目 */}
-        <div className="space-y-2.5 mb-5">
-          {/* 微信 */}
-          <div className="p-3.5 rounded-xl bg-[var(--card-elevated)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-[var(--accent-seal)]/10 text-[var(--accent-seal)] border border-[var(--accent-seal)]/20">
-                <MessageCircle className="w-4 h-4" />
+            <div className="border-y border-[var(--line)] divide-y divide-[var(--line)]">
+              {/* 微信 */}
+              <div className="py-4 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink-muted)] block">
+                    {t.maintainerModal.wechatLabel}
+                  </span>
+                  <span className="font-mono text-sm font-semibold text-[var(--ink)] block mt-0.5 truncate">
+                    {COMMUNITY_INFO.maintainerContact.wechat}
+                  </span>
+                </div>
+                <button
+                  onClick={copyWechat}
+                  className="hairline-link shrink-0 text-xs font-serif text-[var(--ink)] cursor-pointer"
+                >
+                  {copiedWechat ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
+                      <span className="text-[var(--accent-seal)]">{t.maintainerModal.copiedBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 opacity-60" />
+                      <span>{t.maintainerModal.copyBtn}</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <div>
-                <span className="text-[10px] text-[var(--text-muted)] block font-mono">
-                  {t.maintainerModal.wechatLabel}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-[var(--text-heading)] font-mono">
-                  {COMMUNITY_INFO.maintainerContact.wechat}
-                </span>
+
+              {/* 邮箱 */}
+              <div className="py-4 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink-muted)] block">
+                    {t.maintainerModal.emailLabel}
+                  </span>
+                  <span className="font-mono text-sm font-semibold text-[var(--ink)] block mt-0.5 truncate">
+                    {COMMUNITY_INFO.maintainerContact.email}
+                  </span>
+                </div>
+                <button
+                  onClick={copyEmail}
+                  className="hairline-link shrink-0 text-xs font-serif text-[var(--ink)] cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
+                      <span className="text-[var(--accent-seal)]">{t.maintainerModal.copiedBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 opacity-60" />
+                      <span>{t.maintainerModal.copyBtn}</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
-            <button
-              onClick={copyWechat}
-              className="px-3 py-1 rounded-lg bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-xs font-serif text-[var(--text-body)] flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              {copiedWechat ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-600 dark:text-emerald-400">{t.maintainerModal.copiedBtn}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 opacity-60" />
-                  <span>{t.maintainerModal.copyBtn}</span>
-                </>
-              )}
-            </button>
-          </div>
 
-          {/* 邮箱 */}
-          <div className="p-3.5 rounded-xl bg-[var(--card-elevated)] border border-[var(--border)] flex items-center justify-between shadow-2xs">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-[var(--theme-tab-bg)] text-[var(--text-body)] border border-[var(--border)]">
-                <Mail className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="text-[10px] text-[var(--text-muted)] block font-mono">
-                  {t.maintainerModal.emailLabel}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-[var(--text-heading)] font-mono">
-                  {COMMUNITY_INFO.maintainerContact.email}
-                </span>
-              </div>
+            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[var(--ink-muted)] uppercase">
+              <span>{COMMUNITY_INFO.maintainerContact.name}</span>
+              <span>{COMMUNITY_INFO.maintainerContact.region}</span>
             </div>
-            <button
-              onClick={copyEmail}
-              className="px-3 py-1 rounded-lg bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-xs font-serif text-[var(--text-body)] flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              {copiedEmail ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-600 dark:text-emerald-400">{t.maintainerModal.copiedBtn}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 opacity-60" />
-                  <span>{t.maintainerModal.copyBtn}</span>
-                </>
-              )}
-            </button>
+          </div>
+
+          {/* 右栏：极简无框二维码 */}
+          <div className="md:col-span-5 px-6 sm:px-7 py-7 flex flex-col items-center justify-center gap-4">
+            <div className="border border-[var(--line)] p-2 bg-white">
+              <img
+                src={maintainerQrImg}
+                alt="Maintainer QR Code"
+                width={176}
+                height={262}
+                decoding="async"
+                className="w-40 sm:w-44 h-auto object-contain block"
+              />
+            </div>
+
+            <div className="flex items-center gap-5 text-[11px] font-serif text-[var(--ink-muted)]">
+              <a
+                href={maintainerQrImg}
+                download="Alkaid-WeChat-QRCode.webp"
+                className="hairline-link hover:text-[var(--ink)] transition-colors"
+              >
+                <Download className="w-3 h-3" />
+                <span>{t.maintainerModal.saveQrBtn}</span>
+              </a>
+              <a
+                href={maintainerQrImg}
+                target="_blank"
+                rel="noreferrer"
+                className="hairline-link hover:text-[var(--ink)] transition-colors"
+              >
+                <span>{t.maintainerModal.viewFullBtn}</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </div>
           </div>
         </div>
-
-        {/* 二维码展示 */}
-        <div className="p-4 rounded-2xl bg-[var(--card-elevated)] border border-[var(--border)] flex flex-col items-center shadow-2xs mb-5">
-          <div className="p-2 bg-white rounded-xl border border-[var(--border)] mb-2.5 shadow-xs">
-            <img
-              src={maintainerQrImg}
-              alt="Maintainer QR Code"
-              width={224}
-              height={333}
-              decoding="async"
-              className="w-52 sm:w-56 h-auto object-contain rounded-lg"
-            />
-          </div>
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-serif font-bold text-[var(--text-heading)]">
-              {COMMUNITY_INFO.maintainerContact.name} ({COMMUNITY_INFO.maintainerContact.region})
-            </span>
-          </div>
-          <span className="text-[11px] text-[var(--text-muted)] font-serif mb-2.5 text-center">
-            {t.maintainerModal.qrTitlePrefix}
-          </span>
-          <div className="flex items-center gap-2">
-            <a
-              href={maintainerQrImg}
-              download="Alkaid-WeChat-QRCode.webp"
-              className="px-3 py-1 rounded-lg bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-[11px] font-serif text-[var(--text-body)] transition-colors"
-            >
-              {t.maintainerModal.saveQrBtn}
-            </a>
-            <a
-              href={maintainerQrImg}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3 py-1 rounded-lg bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-[11px] font-serif text-[var(--text-body)] transition-colors"
-            >
-              {t.maintainerModal.viewFullBtn}
-            </a>
-          </div>
-        </div>
-
-        {/* 底部关闭按钮 */}
-        <button
-          onClick={onClose}
-          className="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-serif text-xs font-medium transition-colors cursor-pointer"
-        >
-          {t.maintainerModal.closeBtn}
-        </button>
       </div>
     </div>
   )

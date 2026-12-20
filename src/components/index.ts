@@ -24,7 +24,6 @@ export { AuroraBackdrop } from './effects/aurora-backdrop'
 export { InkRippleCanvas } from './effects/ink-ripple-canvas'
 export { KineticMarquee } from './effects/kinetic-marquee'
 export { ScrollProgress } from './effects/scroll-progress'
-export { ArmillarySphereSkeleton } from './effects/armillary-sphere-skeleton'
 
 // 3. 布局框架组件 (Layout Chrome)
 export { Navbar } from './layout/navbar'
