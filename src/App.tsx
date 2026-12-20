@@ -91,15 +91,15 @@ function AppContent() {
         {/* § 02.5 格物问策：印本风格单线灵签 */}
         <LazySection
           id="oracle-lot"
-          minHeight="480px"
-          className="relative py-24 sm:py-32 bg-[var(--bg)]"
+          minHeight="180px"
+          className="relative py-10 sm:py-14 bg-[var(--bg)]"
           fallback={
-            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 font-mono text-[11px] tracking-[0.2em] text-[var(--ink-muted)] uppercase">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-mono text-[11px] tracking-[0.2em] text-[var(--ink-muted)] uppercase">
               LOADING ORACLE ...
             </div>
           }
         >
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
               indexLabel="§ 02.5"
               sealText={t.oracle.sealText}
@@ -111,7 +111,7 @@ function AppContent() {
 
             <Suspense
               fallback={
-                <div className="h-64 flex items-center font-mono text-xs text-[var(--ink-muted)]">
+                <div className="h-32 flex items-center font-mono text-xs text-[var(--ink-muted)]">
                   LOADING ...
                 </div>
               }
@@ -122,28 +122,28 @@ function AppContent() {
         </LazySection>
 
         {/* § 03 经世实作：通栏索引台账 */}
-        <LazySection id="projects" minHeight="550px">
+        <LazySection id="projects" minHeight="240px">
           <Suspense fallback={null}>
             <ProjectsSection onOpenMaintainer={openMaintainerModal} />
           </Suspense>
         </LazySection>
 
         {/* § 04 修己致远：4 列细线路径 + 对比表 */}
-        <LazySection id="pathway" minHeight="500px">
+        <LazySection id="pathway" minHeight="240px">
           <Suspense fallback={null}>
             <CareerPathwaySection onOpenMaintainer={openMaintainerModal} />
           </Suspense>
         </LazySection>
 
         {/* § 05 同窗雅集：双栏单线分割 */}
-        <LazySection id="collaboration" minHeight="450px">
+        <LazySection id="collaboration" minHeight="220px">
           <Suspense fallback={null}>
             <CollaborationSection onOpenMaintainer={openMaintainerModal} />
           </Suspense>
         </LazySection>
 
         {/* § 06 问道解惑：无框线条手风琴 */}
-        <LazySection id="faq" minHeight="400px">
+        <LazySection id="faq" minHeight="200px">
           <Suspense fallback={null}>
             <FAQSection />
           </Suspense>

@@ -17,9 +17,9 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative py-24 sm:py-32 bg-[var(--bg)]"
+      className="relative py-10 sm:py-14 bg-[var(--bg)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           indexLabel="§ 06"
           sealText={t.faq.sealText}
@@ -29,39 +29,39 @@ export function FAQSection() {
           description={t.faq.desc}
         />
 
-        <div className="max-w-4xl border-t border-[var(--line-strong)] divide-y divide-[var(--line)] border-b border-b-[var(--line)]">
+        <div className="border-t border-[var(--line-strong)] divide-y divide-[var(--line)] border-b border-b-[var(--line)]">
           {t.faq.items.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
               <div key={idx} className="group">
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full py-6 sm:py-7 text-left flex items-center justify-between gap-6 cursor-pointer transition-colors"
+                  className="w-full py-3 sm:py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer transition-colors"
                 >
-                  <div className="flex items-baseline gap-5 sm:gap-8">
+                  <div className="flex items-baseline gap-3 sm:gap-5">
                     <span
-                      className={`font-mono text-[11px] tracking-[0.18em] shrink-0 transition-colors ${
+                      className={`font-mono text-[10px] tracking-[0.14em] shrink-0 transition-colors ${
                         isOpen ? 'text-[var(--accent-seal)]' : 'text-[var(--ink-faint)]'
                       }`}
                     >
                       0{idx + 1}
                     </span>
-                    <span className="font-serif font-semibold text-[var(--ink)] text-base sm:text-lg tracking-tight group-hover:text-[var(--accent-seal)] transition-colors">
+                    <span className="font-serif font-semibold text-[var(--ink)] text-sm sm:text-[15px] tracking-tight group-hover:text-[var(--accent-seal)] transition-colors">
                       {item.question}
                     </span>
                   </div>
 
                   <span className="shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors">
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-[var(--accent-seal)]" />
+                      <Minus className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
                     ) : (
-                      <Plus className="w-4 h-4" />
+                      <Plus className="w-3.5 h-3.5" />
                     )}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pb-7 pl-9 sm:pl-14 pr-6 sm:pr-12 text-sm text-[var(--ink-body)] leading-relaxed font-sans max-w-3xl animate-in fade-in duration-200">
+                  <div className="pb-3.5 pl-7 sm:pl-10 pr-4 sm:pr-8 text-xs sm:text-[13px] text-[var(--ink-body)] leading-relaxed font-sans max-w-4xl animate-in fade-in duration-200">
                     {item.answer}
                   </div>
                 )}

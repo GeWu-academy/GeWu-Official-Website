@@ -18,9 +18,9 @@ export function PhilosophySection() {
     <section
       ref={sectionRef}
       id="philosophy"
-      className="relative py-24 sm:py-32 bg-[var(--bg)]"
+      className="relative py-10 sm:py-14 bg-[var(--bg)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           indexLabel="§ 01"
           sealText={p.sealText}
@@ -30,52 +30,42 @@ export function PhilosophySection() {
           description={p.originStory}
         />
 
-        {/* 暴露式 1px 十字基准线网格（零圆角卡片、零阴影） */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--line)]">
+        {/* 紧凑 4 列细线网格（零圆角、零阴影） */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--line)]">
           {p.pillars.map((pillar) => (
             <div
               key={pillar.number}
-              className="philosophy-cell hairline-sweep group relative border-r border-b border-[var(--line)] p-8 sm:p-11 flex flex-col justify-between transition-colors duration-300 hover:bg-[var(--surface-subtle)]"
+              className="philosophy-cell hairline-sweep group relative border-r border-b border-[var(--line)] p-4 sm:p-5 flex flex-col justify-between transition-colors duration-300 hover:bg-[var(--surface-subtle)]"
             >
               <div>
-                <div className="flex items-center justify-between mb-10">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-seal)]">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--accent-seal)]">
                     {pillar.prefix}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--ink-muted)] uppercase">
-                    {pillar.tag}
-                  </span>
-                </div>
-
-                {/* 大字编号 + 标题 */}
-                <div className="flex items-baseline gap-4 mb-4">
-                  <span className="font-serif text-4xl sm:text-5xl font-light text-[var(--ink-faint)] leading-none group-hover:text-[var(--ink)] transition-colors duration-300">
+                  <span className="font-mono text-[9px] tracking-[0.12em] text-[var(--ink-muted)] uppercase shrink-0">
                     {pillar.number}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-[1.75rem] font-bold text-[var(--ink)] tracking-tight">
-                    {pillar.title}
-                  </h3>
                 </div>
 
-                <p className="font-serif text-xs sm:text-sm text-[var(--ink-muted)] mb-5">
-                  {pillar.subtitle}
-                </p>
+                <h3 className="font-serif text-[15px] sm:text-base font-bold text-[var(--ink)] tracking-tight mb-1">
+                  {pillar.title}
+                </h3>
 
-                <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed mb-8 max-w-md">
+                <p className="font-sans text-xs text-[var(--ink-body)] leading-relaxed mb-3">
                   {pillar.description}
                 </p>
               </div>
 
-              <ul className="space-y-2.5 border-t border-[var(--line)] pt-5">
+              <ul className="space-y-1 border-t border-[var(--line)] pt-2.5">
                 {pillar.details.map((detail, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-xs sm:text-sm text-[var(--ink-body)] font-sans"
+                    className="flex items-start gap-2 text-[11px] text-[var(--ink-muted)] font-sans leading-snug"
                   >
-                    <span className="font-mono text-[10px] text-[var(--ink-faint)] mt-1">
+                    <span className="font-mono text-[9px] text-[var(--ink-faint)] mt-0.5 shrink-0">
                       —
                     </span>
-                    <span className="leading-relaxed">{detail}</span>
+                    <span>{detail}</span>
                   </li>
                 ))}
               </ul>
@@ -84,25 +74,25 @@ export function PhilosophySection() {
         </div>
 
         {/* 底部极简宣言细线行 */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-6">
-          <div className="flex items-center gap-3.5">
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+          <div className="flex items-center gap-2.5">
             <ScholarSeal
               text={p.bannerSealText}
               subtext={p.bannerSealSubtext}
               size="sm"
               variant="cinnabar"
             />
-            <div>
-              <span className="font-serif font-bold text-sm text-[var(--ink)] mr-3">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <span className="font-serif font-bold text-xs sm:text-[13px] text-[var(--ink)]">
                 {p.bannerTitle}
               </span>
-              <span className="font-sans text-xs text-[var(--ink-muted)]">
+              <span className="font-sans text-[11px] sm:text-xs text-[var(--ink-muted)]">
                 {p.bannerDesc}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+          <div className="flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ink-muted)] shrink-0">
             <span>{p.bannerTag1}</span>
             <span className="text-[var(--ink-faint)]">/</span>
             <span>{p.bannerTag2}</span>

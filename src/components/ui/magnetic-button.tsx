@@ -21,9 +21,9 @@ const variantClasses: Record<NonNullable<MagneticButtonProps['variant']>, string
 }
 
 const sizeClasses: Record<NonNullable<MagneticButtonProps['size']>, string> = {
-  sm: 'px-4 py-2 text-xs gap-2',
-  md: 'px-5 py-2.5 text-xs tracking-[0.08em] gap-2',
-  lg: 'px-7 py-3.5 text-xs sm:text-sm tracking-[0.08em] gap-2.5',
+  sm: 'px-3 py-1.5 text-[11px] gap-1.5',
+  md: 'px-4 py-2 text-xs tracking-[0.06em] gap-1.5',
+  lg: 'px-5 py-2.5 text-xs sm:text-[13px] tracking-[0.06em] gap-2',
 }
 
 /**

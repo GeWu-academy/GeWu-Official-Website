@@ -86,8 +86,8 @@ export function ProjectsSection({ onOpenMaintainer }: ProjectsSectionProps) {
   }
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 bg-[var(--bg)]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="projects" className="relative py-10 sm:py-14 bg-[var(--bg)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           indexLabel="§ 03"
           sealText={t.projects.sealText}
@@ -100,16 +100,16 @@ export function ProjectsSection({ onOpenMaintainer }: ProjectsSectionProps) {
               href="https://github.com/gewu-academy"
               target="_blank"
               rel="noreferrer"
-              className="hairline-link font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink)]"
+              className="hairline-link font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink)]"
             >
               <span>{t.projects.browseGithub}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3 h-3" />
             </a>
           }
         />
 
         {/* 索引表头 */}
-        <div className="hidden md:grid grid-cols-12 gap-4 pb-3 border-b border-[var(--line-strong)] font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink-muted)]">
+        <div className="hidden md:grid grid-cols-12 gap-3 pb-2 border-b border-[var(--line-strong)] font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
           <span className="col-span-1">NO.</span>
           <span className="col-span-4 flex items-center gap-2">
             <span>PROJECT</span>
@@ -125,42 +125,42 @@ export function ProjectsSection({ onOpenMaintainer }: ProjectsSectionProps) {
           <span className="col-span-2 text-right">ACTION</span>
         </div>
 
-        {/* 极简项目索引行 */}
+        {/* 高密度紧凑项目索引行 */}
         <div className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
           {visibleProjects.map((proj, idx) => (
             <div
               key={proj.id}
-              className="group relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-4 py-8 md:py-9 items-start md:items-center transition-colors duration-300 hover:bg-[var(--surface-subtle)] md:-mx-4 md:px-4"
+              className="group relative grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 py-3 md:py-3.5 items-start md:items-center transition-colors duration-200 hover:bg-[var(--surface-subtle)] md:-mx-3 md:px-3"
             >
               {/* 序号 */}
-              <div className="md:col-span-1 font-mono text-xs text-[var(--ink-muted)] group-hover:text-[var(--accent-seal)] transition-colors">
+              <div className="md:col-span-1 font-mono text-[11px] text-[var(--ink-muted)] group-hover:text-[var(--accent-seal)] transition-colors">
                 {String(idx + 1).padStart(2, '0')}
               </div>
 
               {/* 标题与一句话说明 */}
-              <div className="md:col-span-4 space-y-1.5">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--ink)] tracking-tight">
+              <div className="md:col-span-4 min-w-0">
+                <h3 className="font-serif text-sm sm:text-[15px] font-bold text-[var(--ink)] tracking-tight leading-snug truncate">
                   {proj.title}
                 </h3>
-                <p className="font-serif text-xs sm:text-sm text-[var(--ink-muted)]">
+                <p className="font-serif text-[11px] sm:text-xs text-[var(--ink-muted)] truncate">
                   {proj.tagline}
                 </p>
               </div>
 
               {/* 分类与状态 */}
-              <div className="md:col-span-2 flex flex-wrap md:flex-col items-start gap-2">
-                <Badge variant="outline">{proj.category}</Badge>
-                <div className="flex items-center gap-3 font-mono text-[10px] tracking-wider text-[var(--ink-muted)]">
+              <div className="md:col-span-2 flex flex-wrap items-center gap-1.5">
+                <Badge variant="outline" size="sm">{proj.category}</Badge>
+                <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-[var(--ink-muted)]">
                   <span>{proj.status}</span>
                   {typeof proj.stars === 'number' && (
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-0.5">
+                      <Star className="w-2.5 h-2.5" />
                       {proj.stars}
                     </span>
                   )}
                   {typeof proj.forks === 'number' && proj.forks > 0 && (
-                    <span className="inline-flex items-center gap-1">
-                      <GitFork className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-0.5">
+                      <GitFork className="w-2.5 h-2.5" />
                       {proj.forks}
                     </span>
                   )}
@@ -168,28 +168,28 @@ export function ProjectsSection({ onOpenMaintainer }: ProjectsSectionProps) {
               </div>
 
               {/* 技术栈 */}
-              <div className="md:col-span-3 font-mono text-[11px] text-[var(--ink-body)] leading-relaxed">
+              <div className="md:col-span-3 font-mono text-[10px] sm:text-[11px] text-[var(--ink-body)] leading-snug">
                 {proj.techs.slice(0, 4).join(' / ')}
               </div>
 
               {/* 操作链接 */}
-              <div className="md:col-span-2 flex md:justify-end items-center gap-4">
+              <div className="md:col-span-2 flex md:justify-end items-center gap-3">
                 {proj.repoUrl && (
                   <a
                     href={proj.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="hairline-link font-serif text-xs font-medium text-[var(--ink)]"
+                    className="hairline-link font-serif text-[11px] font-medium text-[var(--ink)] whitespace-nowrap"
                   >
                     <span>{t.projects.viewCode || '访问项目'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
                 <button
                   onClick={handleOpenMaintainer}
                   onMouseEnter={preloadMaintainerAssets}
                   onTouchStart={preloadMaintainerAssets}
-                  className="text-xs font-serif text-[var(--ink-muted)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
+                  className="text-[11px] font-serif text-[var(--ink-muted)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {t.projects.claimIssue}
                 </button>
@@ -199,11 +199,11 @@ export function ProjectsSection({ onOpenMaintainer }: ProjectsSectionProps) {
         </div>
 
         {hasMore && (
-          <div className="pt-8 flex justify-center">
+          <div className="pt-4 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="hairline-link font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+              className="hairline-link font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               <span>
                 {showAll

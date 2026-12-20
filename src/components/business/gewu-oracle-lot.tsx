@@ -43,10 +43,10 @@ export function GewuOracleLot() {
   }
 
   return (
-    <div ref={contentRef} className="w-full border-y border-[var(--line)] py-8 sm:py-12">
+    <div ref={contentRef} className="w-full border-y border-[var(--line)] py-4 sm:py-5">
       {/* 顶行：状态与操作 */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div className="flex items-center gap-2.5">
           <div ref={sealRef}>
             <ScholarSeal
               text={t.oracle.sealText}
@@ -55,28 +55,28 @@ export function GewuOracleLot() {
               variant="cinnabar"
             />
           </div>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--accent-seal)]">
+          <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--accent-seal)]">
             {lot.tier}
           </span>
           <span className="text-[var(--ink-faint)]">/</span>
-          <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--ink-muted)] uppercase">
+          <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
             {t.oracle.todayMottoTag}
           </span>
         </div>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <button
             onClick={handleCopyMotto}
-            className="hairline-link text-xs font-serif text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+            className="hairline-link text-[11px] font-serif text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[var(--accent-seal)]" />
+                <Check className="w-3 h-3 text-[var(--accent-seal)]" />
                 <span className="text-[var(--accent-seal)]">{t.oracle.savedBtn}</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="w-3 h-3" />
                 <span>{t.oracle.saveBtn}</span>
               </>
             )}
@@ -85,9 +85,9 @@ export function GewuOracleLot() {
           <button
             onClick={handleCastLot}
             disabled={isCasting}
-            className="hairline-link text-xs font-serif font-medium text-[var(--ink)] cursor-pointer disabled:opacity-40"
+            className="hairline-link text-[11px] font-serif font-medium text-[var(--ink)] cursor-pointer disabled:opacity-40"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isCasting ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3 h-3 ${isCasting ? 'animate-spin' : ''}`} />
             <span>{isCasting ? t.oracle.redrawingBtn : t.oracle.redrawBtn}</span>
           </button>
         </div>
@@ -99,33 +99,34 @@ export function GewuOracleLot() {
           isCasting ? 'opacity-20' : 'opacity-100'
         }`}
       >
-        <blockquote className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[var(--ink)] tracking-tight leading-snug mb-6 max-w-4xl">
-          “{lot.motto}”
-        </blockquote>
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ink-muted)] font-serif mb-8">
-          <span>{t.oracle.sourcePrefix} {lot.source}</span>
-          <span className="font-mono text-[11px] text-[var(--ink)]">
-            {t.oracle.disciplinePrefix}{lot.direction}
-          </span>
+        <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 mb-3.5">
+          <blockquote className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[var(--ink)] tracking-tight leading-snug">
+            “{lot.motto}”
+          </blockquote>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--ink-muted)] font-serif shrink-0">
+            <span>{t.oracle.sourcePrefix} {lot.source}</span>
+            <span className="font-mono text-[10px] text-[var(--ink)]">
+              {t.oracle.disciplinePrefix}{lot.direction}
+            </span>
+          </div>
         </div>
 
-        {/* 宜 / 忌 极简双栏 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-[var(--line)] border-t border-[var(--line)] pt-6 gap-6 sm:gap-0">
-          <div className="sm:pr-8 flex flex-col gap-1.5">
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--ink)]">
+        {/* 宜 / 忌 紧凑双栏 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-[var(--line)] border-t border-[var(--line)] pt-3 gap-2.5 sm:gap-0">
+          <div className="sm:pr-5 flex items-baseline gap-2.5">
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ink)] shrink-0">
               {t.oracle.dosLabel}
             </span>
-            <p className="font-serif text-sm text-[var(--ink-body)] leading-relaxed">
+            <p className="font-serif text-xs text-[var(--ink-body)] leading-relaxed">
               {lot.dos}
             </p>
           </div>
 
-          <div className="sm:pl-8 flex flex-col gap-1.5">
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--accent-seal)]">
+          <div className="sm:pl-5 flex items-baseline gap-2.5">
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-seal)] shrink-0">
               {t.oracle.dontsLabel}
             </span>
-            <p className="font-serif text-sm text-[var(--ink-body)] leading-relaxed">
+            <p className="font-serif text-xs text-[var(--ink-body)] leading-relaxed">
               {lot.donts}
             </p>
           </div>

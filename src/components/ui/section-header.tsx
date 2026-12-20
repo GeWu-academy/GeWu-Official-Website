@@ -28,41 +28,39 @@ export function SectionHeader({
   indexLabel,
 }: SectionHeaderProps) {
   return (
-    <div className={cn('mb-14 sm:mb-20', className)}>
+    <div className={cn('mb-6 sm:mb-8', className)}>
       {/* 章节顶栏基准线 */}
-      <div className="flex items-center justify-between border-t border-[var(--line-strong)] pt-4 pb-10 sm:pb-12">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between border-t border-[var(--line-strong)] pt-2.5 pb-3">
+        <div className="flex items-center gap-2.5">
           {indexLabel && (
-            <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent-seal)]">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--accent-seal)]">
               {indexLabel}
             </span>
           )}
-          <span className="font-mono text-[11px] tracking-[0.22em] text-[var(--ink-muted)] uppercase">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--ink-muted)] uppercase">
             {subtitle}
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <ScholarSeal
-            text={sealText}
-            subtext={sealSubtext}
-            size="sm"
-            variant="outline"
-          />
-        </div>
+        <ScholarSeal
+          text={sealText}
+          subtext={sealSubtext}
+          size="sm"
+          variant="outline"
+        />
       </div>
 
       {/* 主标题与副说明分栏排版 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-end">
         <div className="lg:col-span-7">
-          <h2 className="font-serif text-[2.1rem] sm:text-5xl font-bold text-[var(--ink)] tracking-[-0.02em] leading-[1.12]">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-[var(--ink)] tracking-[-0.02em] leading-[1.2]">
             {title}
           </h2>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-5">
+        <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-2">
           {description && (
-            <p className="font-sans text-sm sm:text-[15px] text-[var(--ink-body)] leading-relaxed lg:text-right max-w-md">
+            <p className="font-sans text-xs sm:text-[13px] text-[var(--ink-body)] leading-relaxed lg:text-right max-w-md line-clamp-3">
               {description}
             </p>
           )}

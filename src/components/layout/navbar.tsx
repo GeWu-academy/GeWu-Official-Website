@@ -58,8 +58,8 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
         ref={navRef}
         className="fixed top-0 left-0 right-0 z-40 bg-[var(--nav-bg)] backdrop-blur-sm border-b border-[var(--line)]"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <nav className="flex items-center justify-between h-14 sm:h-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center justify-between h-12 sm:h-[52px]">
             {/* 左侧：品牌字标 + 极简平涂印章 */}
             <a
               href="#"
@@ -124,7 +124,7 @@ export function Navbar({ onOpenMaintainer }: NavbarProps) {
                 onClick={handleOpenMaintainer}
                 onMouseEnter={preloadMaintainerAssets}
                 onTouchStart={preloadMaintainerAssets}
-                className="px-4 py-2 text-xs font-serif font-medium tracking-[0.08em] bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent-seal)] transition-colors duration-250 cursor-pointer whitespace-nowrap rounded-none"
+                className="px-3 py-1.5 text-xs font-serif font-medium tracking-[0.06em] bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent-seal)] transition-colors duration-250 cursor-pointer whitespace-nowrap rounded-none"
               >
                 {t.nav.maintainer}
               </button>

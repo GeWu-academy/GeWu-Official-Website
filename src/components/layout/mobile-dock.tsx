@@ -33,11 +33,11 @@ export function MobileDock({ onOpenMaintainer, onExploreDirections }: MobileDock
   }
 
   return (
-    <div className="fixed bottom-4 inset-x-4 z-40 sm:hidden">
-      <div className="bg-[var(--dock-bg)] backdrop-blur-xl border border-[var(--border)] rounded-2xl px-3.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.2)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] flex items-center justify-between gap-2.5">
+    <div className="fixed bottom-3 inset-x-3 z-40 sm:hidden">
+      <div className="bg-[var(--dock-bg)] backdrop-blur-md border border-[var(--line-strong)] px-2 py-1.5 flex items-center justify-between gap-2">
         <button
           onClick={handleExploreDirections}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-xs font-serif text-[var(--text-body)] border border-[var(--border)] cursor-pointer"
+          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 bg-transparent hover:bg-[var(--surface-hover)] text-[11px] font-serif text-[var(--ink-body)] border border-[var(--line)] cursor-pointer"
         >
           <Compass className="w-3.5 h-3.5 opacity-60" />
           <span>{t.mobileDock.directions}</span>
@@ -46,9 +46,9 @@ export function MobileDock({ onOpenMaintainer, onExploreDirections }: MobileDock
         <button
           onClick={handleOpenMaintainer}
           onTouchStart={preloadMaintainerAssets}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-serif font-medium shadow-sm hover:opacity-90 cursor-pointer"
+          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 bg-[var(--ink)] text-[var(--bg)] text-[11px] font-serif font-medium hover:bg-[var(--accent-seal)] transition-colors cursor-pointer"
         >
-          <Feather className="w-3.5 h-3.5 text-amber-300 dark:text-[var(--primary-foreground)] opacity-95" />
+          <Feather className="w-3.5 h-3.5 opacity-95" />
           <span>{t.mobileDock.maintainer}</span>
         </button>
 
@@ -56,10 +56,10 @@ export function MobileDock({ onOpenMaintainer, onExploreDirections }: MobileDock
           href="https://github.com/gewu-academy"
           target="_blank"
           rel="noreferrer"
-          className="p-2 rounded-xl bg-[var(--theme-tab-bg)] hover:bg-[var(--theme-hover-bg)] text-[var(--text-body)] border border-[var(--border)]"
+          className="p-1.5 bg-transparent hover:bg-[var(--surface-hover)] text-[var(--ink-body)] border border-[var(--line)]"
           aria-label="GitHub"
         >
-          <GithubIcon className="w-4 h-4" />
+          <GithubIcon className="w-3.5 h-3.5" />
         </a>
       </div>
     </div>

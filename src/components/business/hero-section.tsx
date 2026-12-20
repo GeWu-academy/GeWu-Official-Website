@@ -75,48 +75,49 @@ export function HeroSection({
   return (
     <section
       ref={containerRef}
-      className="relative pt-16 sm:pt-20 bg-[var(--bg)]"
+      className="relative pt-12 sm:pt-[52px] bg-[var(--bg)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 顶部单行坐标注栏 */}
-        <div className="flex items-center justify-between border-b border-[var(--line)] py-3.5 text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-[var(--ink-muted)] uppercase">
+        <div className="flex items-center justify-between border-b border-[var(--line)] py-2 text-[10px] font-mono tracking-[0.18em] text-[var(--ink-muted)] uppercase">
           <span>{t.hero.badge}</span>
           <span className="hidden sm:inline">GEWU ACADEMY / OPEN SOURCE</span>
         </div>
 
-        {/* 主体纪念碑排版区（极简克制 · 大面积留白） */}
-        <div className="py-20 sm:py-28 lg:py-36">
-          <h1
-            ref={titleLinesRef}
-            className="font-serif text-[3rem] sm:text-[4.5rem] lg:text-[6.25rem] font-bold tracking-[-0.03em] text-[var(--ink)] leading-[1.06] max-w-5xl"
-          >
-            <span className="block">{t.hero.titleLine1}</span>
-            <span className="block mt-2 sm:mt-3">{t.hero.titleLine2}</span>
-          </h1>
+        {/* 主体紧凑双栏排版区 */}
+        <div className="py-8 sm:py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <div className="lg:col-span-7">
+            <h1
+              ref={titleLinesRef}
+              className="font-serif text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem] font-bold tracking-[-0.025em] text-[var(--ink)] leading-[1.12]"
+            >
+              <span className="block">{t.hero.titleLine1}</span>
+              <span className="block mt-1">{t.hero.titleLine2}</span>
+            </h1>
+          </div>
 
-          {/* 副文与行动栏：细线顶分两栏 */}
           <div
             ref={subRef}
-            className="mt-12 sm:mt-16 pt-8 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
+            className="lg:col-span-5 flex flex-col gap-4"
           >
-            <div className="lg:col-span-6 border-l border-[var(--accent-seal)] pl-5">
-              <p className="font-serif text-base sm:text-lg text-[var(--ink)] leading-relaxed mb-1.5">
+            <div className="border-l border-[var(--accent-seal)] pl-3.5">
+              <p className="font-serif text-sm sm:text-[15px] text-[var(--ink)] leading-snug mb-1">
                 {t.hero.descriptionQuote}
               </p>
-              <p className="font-sans text-sm text-[var(--ink-body)] leading-relaxed max-w-md">
+              <p className="font-sans text-xs sm:text-[13px] text-[var(--ink-body)] leading-relaxed">
                 {t.hero.descriptionBody}
               </p>
             </div>
 
-            <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-4">
-              <MagneticButton variant="primary" size="lg" onClick={handleExploreDirections}>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <MagneticButton variant="primary" size="md" onClick={handleExploreDirections}>
                 <span>{t.hero.exploreBtn}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />
               </MagneticButton>
 
               <MagneticButton
                 variant="secondary"
-                size="lg"
+                size="md"
                 onClick={handleOpenMaintainer}
                 onMouseEnter={preloadMaintainerAssets}
                 onTouchStart={preloadMaintainerAssets}
@@ -128,16 +129,16 @@ export function HeroSection({
                 href="https://github.com/gewu-academy"
                 target="_blank"
                 rel="noreferrer"
-                className="hairline-link text-xs font-mono tracking-[0.12em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)] ml-1"
+                className="hairline-link text-[11px] font-mono tracking-[0.1em] uppercase text-[var(--ink-muted)] hover:text-[var(--ink)] ml-1"
               >
                 <span>{t.hero.prBtn}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3 h-3" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* 底部 4 列细线指标行 */}
+        {/* 底部 4 列紧凑细线指标行 */}
         <div
           ref={metricsRef}
           className="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--line)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]"
@@ -145,17 +146,19 @@ export function HeroSection({
           {metrics.map((m, idx) => (
             <div
               key={m.label}
-              className="py-6 sm:py-8 px-2 sm:px-6 first:pl-0 last:pr-0 flex flex-col gap-1.5"
+              className="py-3.5 sm:py-4 px-2 sm:px-4 first:pl-0 last:pr-0 flex items-baseline justify-between gap-2"
             >
-              <span className="font-mono text-[10px] tracking-[0.22em] text-[var(--ink-muted)]">
-                0{idx + 1} / {m.unit}
-              </span>
-              <div className="font-serif text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight">
+              <div className="flex flex-col gap-0.5">
+                <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--ink-muted)]">
+                  0{idx + 1} / {m.unit}
+                </span>
+                <span className="font-serif text-[11px] text-[var(--ink-muted)]">
+                  {m.label}
+                </span>
+              </div>
+              <div className="font-serif text-lg sm:text-xl font-bold text-[var(--ink)] tracking-tight shrink-0">
                 <AnimatedCounter value={m.value} />
               </div>
-              <span className="font-serif text-xs text-[var(--ink-muted)]">
-                {m.label}
-              </span>
             </div>
           ))}
         </div>

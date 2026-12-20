@@ -37,7 +37,7 @@ export function KineticMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="relative z-10 w-full overflow-hidden bg-[var(--bg)] text-[var(--ink)] border-y border-[var(--line)] py-3.5 select-none"
+      className="relative z-10 w-full overflow-hidden bg-[var(--bg)] text-[var(--ink)] border-y border-[var(--line)] py-2 select-none"
     >
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28"
