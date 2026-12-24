@@ -1,7 +1,7 @@
 {
   "org": "GeWu-academy",
   "showcaseTopic": null,
-  "updatedAt": "2026-12-23T22:24:31.404Z",
+  "updatedAt": "2026-12-24T04:00:00.752Z",
   "repos": [
     {
       "id": "lingops-enhanced",
@@ -88,6 +88,23 @@
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
+      "id": "yilianqianyan",
+      "name": "YiLianQianYan",
+      "fullName": "GeWu-academy/YiLianQianYan",
+      "description": "桌面级agent",
+      "htmlUrl": "https://github.com/GeWu-academy/YiLianQianYan",
+      "homepage": "",
+      "language": "Rust",
+      "topics": [],
+      "stars": 3,
+      "forks": 1,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-24T03:58:31Z",
+      "updatedAt": "2026-12-20T03:05:11Z"
+    },
+    {
       "id": "sourceaudit",
       "name": "sourceaudit",
       "fullName": "GeWu-academy/sourceaudit",
@@ -115,23 +132,6 @@
       "fork": false,
       "pushedAt": "2026-12-19T04:56:44Z",
       "updatedAt": "2026-12-08T23:14:31Z"
-    },
-    {
-      "id": "yilianqianyan",
-      "name": "YiLianQianYan",
-      "fullName": "GeWu-academy/YiLianQianYan",
-      "description": "桌面级agent",
-      "htmlUrl": "https://github.com/GeWu-academy/YiLianQianYan",
-      "homepage": "",
-      "language": "Rust",
-      "topics": [],
-      "stars": 3,
-      "forks": 1,
-      "openIssues": 0,
-      "archived": false,
-      "fork": false,
-      "pushedAt": "2026-12-19T04:55:57Z",
-      "updatedAt": "2026-12-20T03:05:11Z"
     },
     {
       "id": "lianqianyan",
@@ -164,7 +164,7 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-23T12:51:28Z",
+      "pushedAt": "2026-12-23T22:24:48Z",
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
