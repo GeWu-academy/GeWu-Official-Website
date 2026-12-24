@@ -1,7 +1,7 @@
 {
   "org": "GeWu-academy",
   "showcaseTopic": null,
-  "updatedAt": "2026-12-24T12:56:42.498Z",
+  "updatedAt": "2026-12-24T22:19:18.431Z",
   "repos": [
     {
       "id": "lingops-enhanced",
@@ -101,7 +101,7 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-24T03:58:31Z",
+      "pushedAt": "2026-12-24T16:41:40Z",
       "updatedAt": "2026-12-20T03:05:11Z"
     },
     {
@@ -134,6 +134,30 @@
       "updatedAt": "2026-12-08T23:14:31Z"
     },
     {
+      "id": "clown-src-6k-skill",
+      "name": "clown-src-6k-skill",
+      "fullName": "GeWu-academy/clown-src-6k-skill",
+      "description": "黑盒 SRC 漏洞挖掘 + 白盒 0day 审计 AI Skill（全局规则引擎 + 40+ 专题知识库 + FOFA/Playwright MCP 工具链）",
+      "htmlUrl": "https://github.com/GeWu-academy/clown-src-6k-skill",
+      "homepage": "",
+      "language": "Python",
+      "topics": [
+        "ai-skill",
+        "bug-bounty",
+        "mcp",
+        "pentest",
+        "security",
+        "src"
+      ],
+      "stars": 3,
+      "forks": 3,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-11-27T13:29:38Z",
+      "updatedAt": "2026-12-24T18:27:59Z"
+    },
+    {
       "id": "lianqianyan",
       "name": "lianqianyan",
       "fullName": "GeWu-academy/lianqianyan",
@@ -164,7 +188,7 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-24T04:00:07Z",
+      "pushedAt": "2026-12-24T12:56:47Z",
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
@@ -190,30 +214,6 @@
       "fork": false,
       "pushedAt": "2026-11-27T13:31:06Z",
       "updatedAt": "2026-12-12T15:45:05Z"
-    },
-    {
-      "id": "clown-src-6k-skill",
-      "name": "clown-src-6k-skill",
-      "fullName": "GeWu-academy/clown-src-6k-skill",
-      "description": "黑盒 SRC 漏洞挖掘 + 白盒 0day 审计 AI Skill（全局规则引擎 + 40+ 专题知识库 + FOFA/Playwright MCP 工具链）",
-      "htmlUrl": "https://github.com/GeWu-academy/clown-src-6k-skill",
-      "homepage": "",
-      "language": "Python",
-      "topics": [
-        "ai-skill",
-        "bug-bounty",
-        "mcp",
-        "pentest",
-        "security",
-        "src"
-      ],
-      "stars": 2,
-      "forks": 3,
-      "openIssues": 0,
-      "archived": false,
-      "fork": false,
-      "pushedAt": "2026-11-27T13:29:38Z",
-      "updatedAt": "2026-12-08T23:14:32Z"
     },
     {
       "id": "wakebell",
