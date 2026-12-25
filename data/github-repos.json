@@ -1,7 +1,7 @@
 {
   "org": "GeWu-academy",
   "showcaseTopic": null,
-  "updatedAt": "2026-12-24T22:19:18.431Z",
+  "updatedAt": "2026-12-25T03:46:37.945Z",
   "repos": [
     {
       "id": "lingops-enhanced",
@@ -88,23 +88,6 @@
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
-      "id": "yilianqianyan",
-      "name": "YiLianQianYan",
-      "fullName": "GeWu-academy/YiLianQianYan",
-      "description": "桌面级agent",
-      "htmlUrl": "https://github.com/GeWu-academy/YiLianQianYan",
-      "homepage": "",
-      "language": "Rust",
-      "topics": [],
-      "stars": 3,
-      "forks": 1,
-      "openIssues": 0,
-      "archived": false,
-      "fork": false,
-      "pushedAt": "2026-12-24T16:41:40Z",
-      "updatedAt": "2026-12-20T03:05:11Z"
-    },
-    {
       "id": "sourceaudit",
       "name": "sourceaudit",
       "fullName": "GeWu-academy/sourceaudit",
@@ -130,8 +113,25 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-19T04:56:44Z",
+      "pushedAt": "2026-12-25T03:40:49Z",
       "updatedAt": "2026-12-08T23:14:31Z"
+    },
+    {
+      "id": "yilianqianyan",
+      "name": "YiLianQianYan",
+      "fullName": "GeWu-academy/YiLianQianYan",
+      "description": "桌面级agent",
+      "htmlUrl": "https://github.com/GeWu-academy/YiLianQianYan",
+      "homepage": "",
+      "language": "Rust",
+      "topics": [],
+      "stars": 3,
+      "forks": 1,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-24T16:41:40Z",
+      "updatedAt": "2026-12-20T03:05:11Z"
     },
     {
       "id": "clown-src-6k-skill",
@@ -188,7 +188,7 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-24T12:56:47Z",
+      "pushedAt": "2026-12-24T22:19:25Z",
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
