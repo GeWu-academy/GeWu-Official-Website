@@ -1,7 +1,7 @@
 {
   "org": "GeWu-academy",
   "showcaseTopic": null,
-  "updatedAt": "2026-12-25T03:46:37.945Z",
+  "updatedAt": "2026-12-25T12:48:08.896Z",
   "repos": [
     {
       "id": "lingops-enhanced",
@@ -88,10 +88,34 @@
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
+      "id": "clown-src-6k-skill",
+      "name": "clown-src-6k-skill",
+      "fullName": "GeWu-academy/clown-src-6k-skill",
+      "description": "黑盒 SRC 漏洞挖掘 + 白盒 0day 审计 AI Skill（全局规则引擎 + 40+ 专题知识库 + FOFA/Playwright MCP 工具链）",
+      "htmlUrl": "https://github.com/GeWu-academy/clown-src-6k-skill",
+      "homepage": "",
+      "language": "Python",
+      "topics": [
+        "ai-skill",
+        "bug-bounty",
+        "mcp",
+        "pentest",
+        "security",
+        "src"
+      ],
+      "stars": 4,
+      "forks": 3,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-11-27T13:29:38Z",
+      "updatedAt": "2026-12-25T08:03:28Z"
+    },
+    {
       "id": "sourceaudit",
       "name": "sourceaudit",
       "fullName": "GeWu-academy/sourceaudit",
-      "description": "源码审计 CLI：跨行污点分析，331 条规则 / 26 类漏洞 / 8 种语言，支持目录、单文件与 ZIP",
+      "description": "源码审计 CLI / Node API / stdio MCP：跨行与轻量跨文件污点分析，365 条规则 / 26 类漏洞 / 8 种语言，支持目录、单文件与 ZIP",
       "htmlUrl": "https://github.com/GeWu-academy/sourceaudit",
       "homepage": "",
       "language": "JavaScript",
@@ -101,6 +125,7 @@
         "cli",
         "code-audit",
         "ctf",
+        "mcp",
         "nodejs",
         "php",
         "sast",
@@ -113,8 +138,8 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-25T03:40:49Z",
-      "updatedAt": "2026-12-08T23:14:31Z"
+      "pushedAt": "2026-12-25T07:32:36Z",
+      "updatedAt": "2026-12-25T07:08:10Z"
     },
     {
       "id": "yilianqianyan",
@@ -132,30 +157,6 @@
       "fork": false,
       "pushedAt": "2026-12-24T16:41:40Z",
       "updatedAt": "2026-12-20T03:05:11Z"
-    },
-    {
-      "id": "clown-src-6k-skill",
-      "name": "clown-src-6k-skill",
-      "fullName": "GeWu-academy/clown-src-6k-skill",
-      "description": "黑盒 SRC 漏洞挖掘 + 白盒 0day 审计 AI Skill（全局规则引擎 + 40+ 专题知识库 + FOFA/Playwright MCP 工具链）",
-      "htmlUrl": "https://github.com/GeWu-academy/clown-src-6k-skill",
-      "homepage": "",
-      "language": "Python",
-      "topics": [
-        "ai-skill",
-        "bug-bounty",
-        "mcp",
-        "pentest",
-        "security",
-        "src"
-      ],
-      "stars": 3,
-      "forks": 3,
-      "openIssues": 0,
-      "archived": false,
-      "fork": false,
-      "pushedAt": "2026-11-27T13:29:38Z",
-      "updatedAt": "2026-12-24T18:27:59Z"
     },
     {
       "id": "lianqianyan",
@@ -188,7 +189,7 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-24T22:19:25Z",
+      "pushedAt": "2026-12-25T03:46:44Z",
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
@@ -214,6 +215,35 @@
       "fork": false,
       "pushedAt": "2026-11-27T13:31:06Z",
       "updatedAt": "2026-12-12T15:45:05Z"
+    },
+    {
+      "id": "sourceaudit-desktop",
+      "name": "sourceaudit-desktop",
+      "fullName": "GeWu-academy/sourceaudit-desktop",
+      "description": "本地优先的源码安全审计桌面客户端：授权本地文件夹或 ZIP 即可离线扫描，复用 GeWu-academy/sourceaudit 纯静态污点与跨文件引擎（零 LLM）",
+      "htmlUrl": "https://github.com/GeWu-academy/sourceaudit-desktop",
+      "homepage": "",
+      "language": "JavaScript",
+      "topics": [
+        "awd",
+        "awdp",
+        "code-audit",
+        "ctf",
+        "desktop",
+        "electron",
+        "nodejs",
+        "sast",
+        "security",
+        "source-audit",
+        "taint-analysis"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-25T08:53:42Z",
+      "updatedAt": "2026-12-25T08:17:39Z"
     },
     {
       "id": "wakebell",
