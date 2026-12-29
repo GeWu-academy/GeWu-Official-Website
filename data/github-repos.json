@@ -1,7 +1,7 @@
 {
   "org": "GeWu-academy",
   "showcaseTopic": null,
-  "updatedAt": "2026-12-29T01:21:22.166Z",
+  "updatedAt": "2026-12-29T14:11:03.699Z",
   "repos": [
     {
       "id": "lingops-enhanced",
@@ -40,10 +40,10 @@
       "topics": [],
       "stars": 7,
       "forks": 3,
-      "openIssues": 7,
+      "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-11-22T11:54:26Z",
+      "pushedAt": "2026-12-29T03:54:27Z",
       "updatedAt": "2026-12-08T23:14:30Z"
     },
     {
@@ -189,8 +189,37 @@
       "openIssues": 0,
       "archived": false,
       "fork": false,
-      "pushedAt": "2026-12-28T15:02:21Z",
+      "pushedAt": "2026-12-29T01:21:29Z",
       "updatedAt": "2026-12-08T23:14:30Z"
+    },
+    {
+      "id": "sourceaudit-desktop",
+      "name": "sourceaudit-desktop",
+      "fullName": "GeWu-academy/sourceaudit-desktop",
+      "description": "本地优先的源码安全审计桌面客户端：授权本地文件夹或 ZIP 即可离线扫描，复用 GeWu-academy/sourceaudit 纯静态污点与跨文件引擎（零 LLM）",
+      "htmlUrl": "https://github.com/GeWu-academy/sourceaudit-desktop",
+      "homepage": "",
+      "language": "JavaScript",
+      "topics": [
+        "awd",
+        "awdp",
+        "code-audit",
+        "ctf",
+        "desktop",
+        "electron",
+        "nodejs",
+        "sast",
+        "security",
+        "source-audit",
+        "taint-analysis"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-25T08:53:42Z",
+      "updatedAt": "2026-12-29T10:44:01Z"
     },
     {
       "id": "hunter-skill",
@@ -215,35 +244,6 @@
       "fork": false,
       "pushedAt": "2026-11-27T13:31:06Z",
       "updatedAt": "2026-12-12T15:45:05Z"
-    },
-    {
-      "id": "sourceaudit-desktop",
-      "name": "sourceaudit-desktop",
-      "fullName": "GeWu-academy/sourceaudit-desktop",
-      "description": "本地优先的源码安全审计桌面客户端：授权本地文件夹或 ZIP 即可离线扫描，复用 GeWu-academy/sourceaudit 纯静态污点与跨文件引擎（零 LLM）",
-      "htmlUrl": "https://github.com/GeWu-academy/sourceaudit-desktop",
-      "homepage": "",
-      "language": "JavaScript",
-      "topics": [
-        "awd",
-        "awdp",
-        "code-audit",
-        "ctf",
-        "desktop",
-        "electron",
-        "nodejs",
-        "sast",
-        "security",
-        "source-audit",
-        "taint-analysis"
-      ],
-      "stars": 1,
-      "forks": 0,
-      "openIssues": 0,
-      "archived": false,
-      "fork": false,
-      "pushedAt": "2026-12-25T08:53:42Z",
-      "updatedAt": "2026-12-25T08:17:39Z"
     },
     {
       "id": "wakebell",
